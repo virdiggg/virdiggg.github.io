@@ -94,12 +94,24 @@ export default function Home() {
                                 ))}
                             </div>
 
-                            <Link 
-                                href={`/project/${project.id}`} 
-                                className="text-blue-600 text-sm font-semibold hover:text-blue-800 inline-flex items-center gap-1 group"
-                            >
-                                View Details <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
-                            </Link>
+                            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                                <Link 
+                                    href={`/project/${project.id}`} 
+                                    className="text-blue-600 text-sm font-semibold hover:text-blue-800 inline-flex items-center gap-1 group"
+                                >
+                                    View Details <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                                </Link>
+                                {project.liveUrl && (
+                                    <a
+                                        href={project.liveUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-zinc-600 text-sm font-semibold hover:text-blue-600 inline-flex items-center gap-1"
+                                    >
+                                        Live Demo &#8599;
+                                    </a>
+                                )}
+                            </div>
                         </div>
                     ))}
                 </div>

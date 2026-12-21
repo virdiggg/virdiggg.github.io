@@ -1,0 +1,23 @@
+flowchart TD
+    Req(["POST /api/v1/invoices"]) --> IP["Resolve client IP<br/>from trusted proxies"]
+    IP --> Rate{"Within rate limit?"}
+    Rate -->|"No"| E429["429 Too Many Requests<br/>+ Retry-After"]
+    Rate -->|"Yes"| Size{"Body ≤ 100 KB?"}
+    Size -->|"No"| E413["413 Payload Too Large"]
+    Size -->|"Yes"| Json{"Valid JSON?"}
+    Json -->|"No"| E400["400 Bad Request"]
+    Json -->|"Yes"| Valid{"Passes validation?"}
+    Valid -->|"No"| E422["422 Validation failed<br/>+ error details"]
+    Valid -->|"Yes"| Logo{"Logo URL given?"}
+    Logo -->|"Yes"| FetchLogo{"Logo fetched<br/>and readable?"}
+    FetchLogo -->|"No"| E422
+    FetchLogo -->|"Yes"| Render
+    Logo -->|"No"| Render["Render PDF with<br/>shared layout + jsPDF"]
+    Render --> Rendered{"Rendered OK?"}
+    Rendered -->|"No"| E500["500 Render failed"]
+    Rendered -->|"Yes"| Save["Store PDF in memory<br/>with expiry time"]
+    Save --> R201(["201 Created<br/>id, url, expires_at"])
+
+    Get(["GET /api/v1/invoices/:id"]) --> Found{"Found and<br/>not expired?"}
+    Found -->|"Yes"| Pdf(["Return the PDF file"])
+    Found -->|"No"| E404["404 Not found or expired"]

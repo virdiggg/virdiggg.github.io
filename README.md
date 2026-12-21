@@ -196,6 +196,45 @@ Built specifically for internal R&D operations, the platform prioritizes simplic
 
 ---
 
+## Browser-based Invoice Generator with PDF API
+
+🔗 **Live Demo:** https://invoice-fes.vercel.app/
+
+### Overview
+
+A free, privacy-first invoice generator where invoices are built entirely in the browser and never uploaded or stored on a server.
+
+A single shared layout engine renders the live preview, PDF/PNG/JPEG downloads, and a rate-limited HTTP API, so every output looks identical. Bilingual (English and Indonesian) and container-ready.
+
+### Key Highlights
+
+- Client-side invoice rendering with no server-side storage
+- One layout engine for canvas preview and jsPDF output
+- PDF, PNG, and JPEG export
+- REST API for PDF generation with expiring download links and per-IP rate limiting
+- English and Indonesian interface and invoices
+- Slim non-root container image with built-in healthcheck
+
+### Tech Stack
+
+`Next.js` • `TypeScript` • `Tailwind CSS` • `jsPDF` • `Canvas API` • `Podman`
+
+### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/invoice/architecture-invoice.svg)
+
+### Workflow
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/invoice/workflow-business-invoice.svg)
+
+#### System Workflow (API)
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/invoice/workflow-sistem-invoice.svg)
+
+---
+
 # Open Source Projects
 
 ## CodeIgniter 3 Modded
@@ -233,6 +272,49 @@ Security-focused HTTP header utility for CodeIgniter 3 inspired by Helmet.js, pr
 
 ---
 
+## Masking DuckDB
+
+Config-driven data masking CLI for CSV, TXT, Parquet, and Excel files built on DuckDB and Polars. Masking is deterministic, so the same value always gets the same mask and joins between masked files still line up.
+
+- JSON config per file and per column
+- Masking types: UUID, same-length numbers, regex-generated values, templates, fixed strings
+- Persistent mask cache for reproducible results across runs
+- Parallel file processing
+- Reads and writes zstd / gzip-compressed CSV and TXT
+- Keeps original column types for numeric columns
+
+🔗 https://github.com/virdiggg/masking-duckdb
+
+---
+
+## ZST Converter
+
+Lightweight Python CLI that compresses a file to Zstandard on the fly and streams the output to stdout, so nothing touches the disk unless you redirect it.
+
+- Pipe backups over SSH or upload straight to S3 without temp files
+- Compression levels 1–22
+- Multi-threaded compression
+- Standard zstd frames with content size and checksum, readable by the regular `zstd` tool
+- Refuses to write binary output to a terminal
+
+🔗 https://github.com/virdiggg/zst-converter
+
+---
+
+## CRC32-PY
+
+Lightweight Python utility for:
+
+- MKV remuxing
+- Subtitle restructuring
+- Audio track management
+- Attachment cleanup
+- CRC32-standardized packaging workflows
+
+🔗 https://github.com/virdiggg/crc32-py
+
+---
+
 ## Merge Files
 
 Production-oriented PHP document merging utility designed for real-world compatibility handling. Supports merging multiple file formats—including DOC, DOCX, XLS, XLSX, images, and PDFs—into a unified PDF output while automatically normalizing incompatible PDF versions through Ghostscript preprocessing to ensure compatibility with legacy PHP PDF libraries such as FPDF, FPDI, and mPDF.
@@ -255,20 +337,6 @@ Supported file formats:
 - PDF
 
 🔗 https://github.com/virdiggg/merge-files
-
----
-
-## CRC32-PY
-
-Lightweight Python utility for:
-
-- MKV remuxing
-- Subtitle restructuring
-- Audio track management
-- Attachment cleanup
-- CRC32-standardized packaging workflows
-
-🔗 https://github.com/virdiggg/crc32-py
 
 ---
 

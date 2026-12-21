@@ -16,6 +16,7 @@ export interface Project {
         system: string;
     };
     note?: string;
+    liveUrl?: string;
     screenshots: string[];
 }
 

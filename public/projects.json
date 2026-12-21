@@ -211,6 +211,58 @@
             "screenshots": [
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/file-sync/file-sync.png"
             ]
+        },
+        {
+            "id": "invoice-generator",
+            "title": "Browser-based Invoice Generator with PDF API",
+            "summary": "A free, privacy-first invoice generator where invoices are built entirely in the browser and never uploaded or stored on a server. A single shared layout engine renders the live preview, PDF/PNG/JPEG downloads, and a rate-limited HTTP API, so every output looks identical. Bilingual (English and Indonesian) and container-ready.",
+            "description": [
+                "Invoice Generator is a free web tool for creating invoices without an account. All invoice data stays in the browser: nothing is uploaded or saved on a server, and only the sender name, logo, and watermark are remembered locally in localStorage so repeat use is quick while client and line-item data resets on reload.",
+                "The invoice layout is written once against a small drawing interface with two backends: jsPDF for PDF output (in the browser and on the server) and the HTML canvas for the live preview and PNG/JPEG export. Because both paths share the same layout code, the on-screen preview, the downloaded files, and the API output always match.",
+                "For integration with other applications, the project exposes a small HTTP API (POST /api/v1/invoices) that generates a PDF and returns a time-limited download URL, protected by per-IP rate limiting with proxy-aware client IP detection.",
+                "The site and the printed invoice are both localized in English and Indonesian, with the site language detected from the browser's Accept-Language header and the invoice language selectable independently. Configuration is centralized and validated in a single config layer, and the app ships as a lightweight non-root container image using Next.js standalone output."
+            ],
+            "techStack": [
+                "Next.js",
+                "TypeScript",
+                "Tailwind CSS",
+                "jsPDF",
+                "Canvas API",
+                "Podman"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Client-Side Privacy",
+                    "description": "Invoices are composed and rendered entirely in the browser; no invoice data is uploaded or persisted on the server."
+                },
+                {
+                    "title": "Single-Source Layout Engine",
+                    "description": "One layout definition drives both the jsPDF and canvas backends, guaranteeing pixel-consistent preview, downloads, and API output."
+                },
+                {
+                    "title": "Multi-Format Export",
+                    "description": "Download invoices as PDF, PNG, or JPEG directly from the live preview."
+                },
+                {
+                    "title": "PDF Generation API",
+                    "description": "REST endpoint that generates invoice PDFs for other apps and returns an expiring download link, with per-IP rate limiting."
+                },
+                {
+                    "title": "Bilingual Interface & Invoices",
+                    "description": "English and Indonesian UI with automatic language detection, plus an independently selectable invoice language."
+                },
+                {
+                    "title": "Container-Ready Deployment",
+                    "description": "Slim Next.js standalone image (~200 MB) running as a non-root user with a built-in healthcheck and runtime-configurable environment."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/invoice/architecture-invoice.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/invoice/workflow-business-invoice.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/invoice/workflow-sistem-invoice.svg"
+            },
+            "liveUrl": "https://invoice-fes.vercel.app/",
+            "screenshots": []
         }
     ],
     "openSource": [
@@ -225,6 +277,18 @@
             "title": "HTTP Header for CodeIgniter 3",
             "summary": "Helmet.js-inspired security header utility for CodeIgniter 3 that simplifies implementation of CSP, HSTS, clickjacking protection, COOP/COEP, and other modern browser security policies for legacy PHP applications.",
             "githubLink": "https://github.com/virdiggg/header-ci3"
+        },
+        {
+            "id": "masking-duckdb",
+            "title": "Masking DuckDB",
+            "summary": "Config-driven data masking CLI for CSV, TXT, Parquet, and Excel files built on DuckDB and Polars. Masks sensitive columns deterministically (UUID, same-length numbers, regex-generated values, or templates) so joins between masked files still line up, with a persistent mask cache for reproducible results across runs, parallel file processing, and zstd/gzip-compressed input and output.",
+            "githubLink": "https://github.com/virdiggg/masking-duckdb"
+        },
+        {
+            "id": "zst-converter",
+            "title": "ZST Converter",
+            "summary": "Lightweight Python CLI that compresses a file to Zstandard on the fly and streams the output to stdout, enabling disk-free pipelines such as piping backups over SSH or uploading directly to S3. Supports compression levels 1–22, multi-threaded compression, and produces standard zstd frames with content size and checksum.",
+            "githubLink": "https://github.com/virdiggg/zst-converter"
         },
         {
             "id": "crc32-py",

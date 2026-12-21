@@ -48,6 +48,20 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 </p>
             </section>
 
+            {/* Live Demo */}
+            {project.liveUrl && (
+                <div className="mb-6">
+                    <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 active:scale-[0.99] transition"
+                    >
+                        Live Demo &rarr;
+                    </a>
+                </div>
+            )}
+
             {/* Tech Stack Tags */}
             <div className="flex flex-wrap gap-2 mb-8 sm:mb-10">
                 {project.techStack.map((tech) => (
@@ -192,6 +206,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 )}
 
                 {/* Screenshots */}
+                {project.screenshots.length > 0 && (
                 <section className="border-t border-zinc-200 pt-6">
                     <h2 className="text-lg sm:text-xl font-bold mb-4 text-zinc-900">
                         Screenshots
@@ -213,6 +228,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                         ))}
                     </div>
                 </section>
+                )}
             </div>
         </main>
     );

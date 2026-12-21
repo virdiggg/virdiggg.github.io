@@ -1,0 +1,19 @@
+flowchart TD
+    Start(["Need to send an invoice"]) --> Choice{"How?"}
+
+    Choice -->|"Web"| Open["Open the generator"]
+    Open --> Saved{"Sender details<br/>saved before?"}
+    Saved -->|"Yes"| Fill["Fill in client, items,<br/>number and date"]
+    Saved -->|"No"| Sender["Enter sender name,<br/>logo and watermark"] --> Fill
+    Fill --> Lang["Pick invoice language<br/>(English / Indonesian)"]
+    Lang --> Preview["Check the live preview"]
+    Preview --> Ok{"Looks right?"}
+    Ok -->|"No"| Fill
+    Ok -->|"Yes"| Download["Download PDF, PNG or JPEG"]
+    Download --> Send(["Send invoice to the client"])
+
+    Choice -->|"From another app"| Docs["Read the API docs"]
+    Docs --> Post["App sends invoice data as JSON"]
+    Post --> Link["Receive a download link"]
+    Link --> Fetch["Download the PDF<br/>before the link expires"]
+    Fetch --> Send
