@@ -1,0 +1,13 @@
+flowchart TD
+    Start(["Need to share data without personal info"]) --> Drop["Drop data files<br/>(and config.json if saved)"]
+    Drop --> Cfg{"Config loaded?"}
+    Cfg -->|"No"| Guess["Review suggested masking<br/>per column"]
+    Cfg -->|"Yes"| Rules["Review rules from config"]
+    Guess --> Edit["Adjust masking type, link columns,<br/>output format"]
+    Rules --> Edit
+    Edit --> Sample["Check masked sample rows"]
+    Sample --> Ok{"Safe and useful?"}
+    Ok -->|"No"| Edit
+    Ok -->|"Yes"| Dl["Download masked files<br/>(ZIP for many)"]
+    Dl --> SaveCfg["Save config.json for next time"]
+    SaveCfg --> Share(["Share data with dev / vendor"])

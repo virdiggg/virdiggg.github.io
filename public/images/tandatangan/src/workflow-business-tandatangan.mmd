@@ -1,0 +1,12 @@
+flowchart TD
+    Start(["Need a signature for a document"]) --> Open["Open the signature page"]
+    Open --> Pick["Pick ink colour and pen width"]
+    Pick --> Draw["Draw the signature"]
+    Draw --> Ok{"Looks right?"}
+    Ok -->|"No"| Undo["Undo or clear"] --> Draw
+    Ok -->|"Yes"| Fmt{"Which format?"}
+    Fmt -->|"PNG"| Bg{"Transparent background?"}
+    Bg --> Png["Download PNG"]
+    Fmt -->|"PDF"| Pdf["Download PDF"]
+    Png --> Use(["Paste into the document"])
+    Pdf --> Use

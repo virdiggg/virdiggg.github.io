@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph Build["Build time (npm run build)"]
+        Vite["Vite build<br/>React app"]
+        Pre["scripts/prerender.mjs<br/>HTML per route + language"]
+        Seo["SEO output<br/>meta, hreflang, robots.txt, sitemap.xml"]
+        Env[".env<br/>VITE_* settings"]
+        Env -.-> Vite
+        Vite --> Pre --> Seo
+    end
+
+    Pre --> Host["Static hosting<br/>Vercel"]
+    Host -->|"HTML + JS + CSP<br/>connect-src 'none'"| UI
+
+    subgraph Browser["Browser (client-side only, no backend)"]
+        UI["Expiry calculator UI<br/>React"]
+        I18n["i18n.js<br/>English / Indonesian"]
+        UI --> I18n
+        Days["days.js<br/>date math, shelf life"]
+        Batch["batch.js<br/>batch code patterns"]
+        Label["label.js<br/>label layout"]
+        Pdf["jsPDF<br/>label sheets"]
+        Zip["fflate<br/>batch export"]
+        UI --> Days
+        UI --> Batch
+        Days --> Label
+        Batch --> Label
+        Label --> Pdf
+    end
+
+    Prod[/"Product + production date"/] --> UI
+    UI --> Out[/"Downloaded result"/]

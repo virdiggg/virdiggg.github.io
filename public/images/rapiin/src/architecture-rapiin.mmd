@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph Build["Build time (npm run build)"]
+        Vite["Vite build<br/>React app"]
+        Pre["scripts/prerender.mjs<br/>HTML per route + language"]
+        Seo["SEO output<br/>meta, hreflang, robots.txt, sitemap.xml"]
+        Env[".env<br/>VITE_* settings"]
+        Env -.-> Vite
+        Vite --> Pre --> Seo
+    end
+
+    Pre --> Host["Static hosting<br/>Vercel"]
+    Host -->|"HTML + JS + CSP<br/>connect-src 'none'"| UI
+
+    subgraph Browser["Browser (client-side only, no backend)"]
+        UI["Data cleaner UI<br/>React"]
+        I18n["i18n.js<br/>English / Indonesian"]
+        UI --> I18n
+        Tables["tables.js<br/>read / write CSV, TSV, TXT, XLSX, Parquet, gzip"]
+        Rules["rules.js<br/>JSON rules load / save"]
+        Clean["clean.js<br/>trim, dedupe, validate"]
+        Dates["dates.js<br/>date parsing + format"]
+        Libs["Papa Parse, hyparquet,<br/>read/write-excel-file, fflate"]
+        UI --> Tables
+        Tables --> Clean
+        Rules --> Clean
+        Clean --> Dates
+        Tables -.-> Libs
+    end
+
+    File[/"Data file + config.json"/] --> UI
+    UI --> Out[/"Downloaded result"/]

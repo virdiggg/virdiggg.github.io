@@ -1,0 +1,13 @@
+flowchart TD
+    In(["Photo + limits"]) --> Fits{"Already within limits<br/>and same format?"}
+    Fits -->|"Yes"| Keep(["Keep the original file"])
+    Fits -->|"No"| Scale["Start scale from width / height limits<br/>and max pixel count"]
+    Scale --> Resize["Resize on canvas<br/>(rounded down)"]
+    Resize --> Enc["Encode at quality 0.92"]
+    Enc --> Ok{"≤ max KB?<br/>(1 KB = 1,000 bytes)"}
+    Ok -->|"Yes"| Done(["Return blob + size"])
+    Ok -->|"No"| Low{"Fits at lowest quality?"}
+    Low -->|"Yes"| Bin["Binary search quality<br/>(6 steps)"] --> Done
+    Low -->|"No"| Tiny{"Already ≤ 16 px<br/>or 14 rounds?"}
+    Tiny -->|"Yes"| Imp(["Report: impossible"])
+    Tiny -->|"No"| Shrink["Shrink scale from<br/>size ratio"] --> Resize

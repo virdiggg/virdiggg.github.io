@@ -1,0 +1,10 @@
+flowchart TD
+    Start(["Seller needs to estimate shipping"]) --> Courier["Pick a courier<br/>(or set a custom divisor)"]
+    Courier --> Dim["Enter length, width, height,<br/>actual weight and quantity"]
+    Dim --> Rate["Optionally enter price per kg"]
+    Rate --> Result["See actual vs. volumetric<br/>and chargeable weight"]
+    Result --> Try{"Try a smaller box?"}
+    Try -->|"Yes"| Dim
+    Try -->|"No"| Save{"Keep this simulation?"}
+    Save -->|"Yes"| Store["Save in the browser"] --> End
+    Save -->|"No"| End(["Choose packaging and courier"])

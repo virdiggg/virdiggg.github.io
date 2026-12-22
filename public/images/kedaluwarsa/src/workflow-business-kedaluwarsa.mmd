@@ -1,0 +1,13 @@
+flowchart TD
+    Start(["New production run"]) --> Dir{"What is known?"}
+    Dir -->|"Production date"| Exp["Calculate expiry date<br/>from shelf life"]
+    Dir -->|"Expiry date"| Prod["Calculate production date"]
+    Exp --> Code["Generate batch codes<br/>from the company pattern"]
+    Prod --> Code
+    Code --> Sim["Check remaining shelf life<br/>for distribution"]
+    Sim --> Label["Lay out labels:<br/>product, dates, batch"]
+    Label --> Out{"Output"}
+    Out -->|"Sheet"| Pdf["Download label sheet PDF"]
+    Out -->|"Single"| Png["Download label PNG"]
+    Pdf --> Print(["Print and stick on packaging"])
+    Png --> Print

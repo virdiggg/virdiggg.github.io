@@ -1,0 +1,14 @@
+flowchart TD
+    In(["Production date + shelf life"]) --> Unit{"Shelf life unit"}
+    Unit -->|"Days / weeks"| AddD["Add days"]
+    Unit -->|"Months / years"| AddM["Add months, clamp to<br/>last day of month"]
+    AddD --> ExpD["Expiry date"]
+    AddM --> ExpD
+    ExpD --> Pat["Parse batch pattern<br/>{YYYY} {MM} {M} {DDD} {WW} {LINE} {SEQ}"]
+    Pat --> Fill["Fill tokens from production date,<br/>line code and sequence"]
+    Fill --> Seq{"More codes requested?"}
+    Seq -->|"Yes"| Inc["Increment sequence"] --> Fill
+    Seq -->|"No"| Lay["Measure text and lay out<br/>label for chosen size"]
+    Lay --> Print{"Text printable?"}
+    Print -->|"No"| Warn["Warn about characters"]
+    Print -->|"Yes"| Out(["jsPDF sheet or canvas PNG"])

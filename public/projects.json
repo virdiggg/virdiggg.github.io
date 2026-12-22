@@ -9,7 +9,8 @@
         "https://github.com/virdiggg?tab=repositories&q=&type=public&language=&sort=",
         "https://packagist.org/users/virdiggg/packages",
         "https://www.linkedin.com/in/virdi-gunawan-a61026125/",
-        "https://virdiggg.github.io/"
+        "https://virdiggg.github.io/",
+        "https://saweria.co/virdiggg"
     ],
     "projects": [
         {
@@ -262,6 +263,337 @@
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/invoice/workflow-sistem-invoice.svg"
             },
             "liveUrl": "https://invoice-fes.vercel.app/",
+            "screenshots": []
+        },
+        {
+            "id": "nivira-tandatangan",
+            "title": "Browser-based Signature Maker",
+            "summary": "Draw a signature in the browser and download it as a transparent PNG or a PDF. Nothing is uploaded or stored, and the built pages block every outgoing request.",
+            "description": [
+                "Tandatangan is a static web app for drawing a handwritten signature with a mouse, finger, or stylus and exporting it as PNG or PDF, ready to paste into documents.",
+                "The page ships with a Content Security Policy of connect-src 'none', so the script physically cannot send a signature anywhere. Switching languages keeps the signature in progress because the language choice lives in the URL, not in storage.",
+                "Part of the nivira.space suite of free, privacy-first browser tools: no account, no backend, and a strict Content Security Policy that keeps files on the user's device. Every tool is bilingual (English and Indonesian) and prerendered with full SEO metadata, hreflang links, robots.txt, and sitemap.xml."
+            ],
+            "techStack": [
+                "React",
+                "Vite",
+                "Canvas API",
+                "JavaScript"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Draw & Export",
+                    "description": "Draw with mouse, touch, or stylus and download as PNG or PDF."
+                },
+                {
+                    "title": "Zero Network Access",
+                    "description": "CSP connect-src 'none' guarantees the signature never leaves the browser."
+                },
+                {
+                    "title": "Bilingual Routing",
+                    "description": "Language from the browser, /id, or ?lang=en, switchable without losing work."
+                },
+                {
+                    "title": "Prerendered SEO",
+                    "description": "Full HTML per route with Open Graph, structured data, and sitemap."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandatangan/architecture-tandatangan.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandatangan/workflow-business-tandatangan.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandatangan/workflow-sistem-tandatangan.svg"
+            },
+            "liveUrl": "https://nivira-tandatangan.vercel.app",
+            "screenshots": []
+        },
+        {
+            "id": "nivira-tandai",
+            "title": "Watermark & Redaction Tool for Photos and PDFs",
+            "summary": "Add watermarks, strike-throughs, or black redaction boxes to JPG, PNG, WebP, and PDF files, entirely in the browser.",
+            "description": [
+                "Tandai lets users stamp a watermark or cover sensitive parts of ID cards, statements, and other documents before sharing them, without uploading anything.",
+                "PDF pages are rendered with pdf.js and re-exported as 150 dpi images so watermarks and redactions cannot be stripped out. Large photos are capped at 16 megapixels to stay within iOS canvas limits, and multiple outputs are bundled into a ZIP.",
+                "Part of the nivira.space suite of free, privacy-first browser tools: no account, no backend, and a strict Content Security Policy that keeps files on the user's device. Every tool is bilingual (English and Indonesian) and prerendered with full SEO metadata, hreflang links, robots.txt, and sitemap.xml."
+            ],
+            "techStack": [
+                "React",
+                "Vite",
+                "pdf.js",
+                "fflate",
+                "Canvas API"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Watermark, Strike & Redact",
+                    "description": "Text watermarks, strike-through lines, and solid black boxes on images and PDFs."
+                },
+                {
+                    "title": "Non-removable Output",
+                    "description": "PDF pages are flattened to images so redactions cannot be lifted."
+                },
+                {
+                    "title": "Mobile-safe Canvas",
+                    "description": "Automatic downscaling keeps processing within iPhone canvas limits."
+                },
+                {
+                    "title": "Batch ZIP Download",
+                    "description": "Process several files and download them together."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandai/architecture-tandai.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandai/workflow-business-tandai.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandai/workflow-sistem-tandai.svg"
+            },
+            "liveUrl": "https://nivira-tandai.vercel.app",
+            "screenshots": []
+        },
+        {
+            "id": "nivira-kecilin",
+            "title": "Browser-based Photo Compressor",
+            "summary": "Shrink photos to a maximum file size in KB, width, or height, which is handy for upload forms with strict limits. All processing happens in the browser.",
+            "description": [
+                "Kecilin compresses images to hit a target size or dimension, built for government and job-application forms that reject files over a fixed KB limit.",
+                "1 KB is counted as 1,000 bytes so the result also passes on sites that count 1,024. WebP output is offered only when the browser can encode it, and batches are downloaded as a ZIP.",
+                "Part of the nivira.space suite of free, privacy-first browser tools: no account, no backend, and a strict Content Security Policy that keeps files on the user's device. Every tool is bilingual (English and Indonesian) and prerendered with full SEO metadata, hreflang links, robots.txt, and sitemap.xml."
+            ],
+            "techStack": [
+                "React",
+                "Vite",
+                "Canvas API",
+                "fflate"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Target Size or Dimension",
+                    "description": "Compress to a maximum KB, width, or height."
+                },
+                {
+                    "title": "Form-safe Limits",
+                    "description": "Conservative KB math so files pass both 1,000- and 1,024-byte checks."
+                },
+                {
+                    "title": "JPG, PNG & WebP",
+                    "description": "Output format chosen by browser capability."
+                },
+                {
+                    "title": "Batch ZIP",
+                    "description": "Compress many photos at once and download them together."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kecilin/architecture-kecilin.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kecilin/workflow-business-kecilin.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kecilin/workflow-sistem-kecilin.svg"
+            },
+            "liveUrl": "https://nivira-kecilin.vercel.app",
+            "screenshots": []
+        },
+        {
+            "id": "nivira-slipgaji",
+            "title": "Bulk Payslip PDF Generator",
+            "summary": "Generate PDF payslips for many employees at once, entirely in the browser. Only the company name and logo are remembered locally.",
+            "description": [
+                "Slipgaji helps small businesses produce professional payslips in bulk without payroll software. Employee and salary data never leave the browser.",
+                "The on-screen slip and the jsPDF output share the same layout, and the generated PDFs can be downloaded together as a ZIP. Taxes and deductions are entered manually so the tool stays flexible for any company policy.",
+                "Part of the nivira.space suite of free, privacy-first browser tools: no account, no backend, and a strict Content Security Policy that keeps files on the user's device. Every tool is bilingual (English and Indonesian) and prerendered with full SEO metadata, hreflang links, robots.txt, and sitemap.xml."
+            ],
+            "techStack": [
+                "React",
+                "Vite",
+                "jsPDF",
+                "fflate"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Bulk Generation",
+                    "description": "Create payslips for many employees in one pass."
+                },
+                {
+                    "title": "PDF Export",
+                    "description": "Clean, printable PDF payslips with company logo."
+                },
+                {
+                    "title": "Local-only Data",
+                    "description": "Only company name and logo are stored in localStorage."
+                },
+                {
+                    "title": "ZIP Download",
+                    "description": "Download every payslip in a single archive."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/slipgaji/architecture-slipgaji.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/slipgaji/workflow-business-slipgaji.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/slipgaji/workflow-sistem-slipgaji.svg"
+            },
+            "liveUrl": "https://nivira-slipgaji.vercel.app",
+            "screenshots": []
+        },
+        {
+            "id": "nivira-timbangin",
+            "title": "Volumetric Weight Calculator for Shipping",
+            "summary": "Compare actual and volumetric weight, calculate the chargeable weight across Indonesian couriers, and save simulations in the browser.",
+            "description": [
+                "Timbangin helps online sellers estimate shipping costs by computing volumetric weight with each courier's own divisor, rounding rule, and minimum weight.",
+                "Courier rules are kept in one data file with their sources and last-checked date (December 2026). Saved simulations stay in the browser only.",
+                "Part of the nivira.space suite of free, privacy-first browser tools: no account, no backend, and a strict Content Security Policy that keeps files on the user's device. Every tool is bilingual (English and Indonesian) and prerendered with full SEO metadata, hreflang links, robots.txt, and sitemap.xml."
+            ],
+            "techStack": [
+                "React",
+                "Vite",
+                "JavaScript"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Chargeable Weight",
+                    "description": "Compares actual vs. volumetric weight and picks the billed value."
+                },
+                {
+                    "title": "Courier Presets",
+                    "description": "Divisors, rounding, and minimum weights for major Indonesian couriers."
+                },
+                {
+                    "title": "Saved Simulations",
+                    "description": "Keep and revisit calculations in localStorage."
+                },
+                {
+                    "title": "Sourced Rules",
+                    "description": "Every courier rule documented with its source and check date."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/timbangin/architecture-timbangin.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/timbangin/workflow-business-timbangin.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/timbangin/workflow-sistem-timbangin.svg"
+            },
+            "liveUrl": "https://nivira-timbangin.vercel.app",
+            "screenshots": []
+        },
+        {
+            "id": "nivira-kedaluwarsa",
+            "title": "Expiry Date & Batch Code Calculator",
+            "summary": "Calculate expiry or production dates, generate batch codes from patterns, simulate shelf life, and print labels, all in the browser.",
+            "description": [
+                "Kedaluwarsa is built for small manufacturers and food or cosmetic producers who need consistent expiry dates and batch codes on their packaging.",
+                "Batch codes are generated from configurable patterns (year, month as number or letter, day of year, week, line code, sequence), and printable labels are produced as PDF with jsPDF.",
+                "Part of the nivira.space suite of free, privacy-first browser tools: no account, no backend, and a strict Content Security Policy that keeps files on the user's device. Every tool is bilingual (English and Indonesian) and prerendered with full SEO metadata, hreflang links, robots.txt, and sitemap.xml."
+            ],
+            "techStack": [
+                "React",
+                "Vite",
+                "jsPDF"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Date Calculator",
+                    "description": "Compute expiry from production date or the reverse."
+                },
+                {
+                    "title": "Batch Code Patterns",
+                    "description": "Tokens like {YYYY}, {M}, {DDD}, {WW}, {LINE}, and {SEQ5}."
+                },
+                {
+                    "title": "Shelf-life Simulation",
+                    "description": "Preview remaining shelf life over time."
+                },
+                {
+                    "title": "Printable Labels",
+                    "description": "Generate label sheets as PDF."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kedaluwarsa/architecture-kedaluwarsa.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kedaluwarsa/workflow-business-kedaluwarsa.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kedaluwarsa/workflow-sistem-kedaluwarsa.svg"
+            },
+            "liveUrl": "https://kedaluwarsa.vercel.app",
+            "screenshots": []
+        },
+        {
+            "id": "nivira-samarin",
+            "title": "Browser-based Data Anonymizer",
+            "summary": "Mask personal data in CSV, TXT, TSV, XLSX, and Parquet files (including .gz) with rules from a JSON config, entirely in the browser.",
+            "description": [
+                "Samarin is the browser counterpart of the Masking DuckDB CLI: it lets teams share realistic test data without exposing customers' personal information, and without installing anything.",
+                "Rules are defined per file and per column in JSON, with masking types such as dummy names, emails, phone numbers, NIK, UUIDs, same-length numbers, regex-generated values, sequences, and partial masks. Linked columns keep the same mask across files so joins still line up.",
+                "Part of the nivira.space suite of free, privacy-first browser tools: no account, no backend, and a strict Content Security Policy that keeps files on the user's device. Every tool is bilingual (English and Indonesian) and prerendered with full SEO metadata, hreflang links, robots.txt, and sitemap.xml."
+            ],
+            "techStack": [
+                "React",
+                "Vite",
+                "Papa Parse",
+                "hyparquet",
+                "read/write-excel-file",
+                "fflate"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Multi-format Input",
+                    "description": "CSV, TXT, TSV, XLSX, and Parquet, with gzip support."
+                },
+                {
+                    "title": "Config-driven Masking",
+                    "description": "Per-column rules in JSON: name, email, phone, NIK, regex, sequence, partial, and more."
+                },
+                {
+                    "title": "Consistent Linking",
+                    "description": "link_by and link_group keep masks identical across related files."
+                },
+                {
+                    "title": "Schema-aware Output",
+                    "description": "Writes typed columns back to Excel or Parquet."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/samarin/architecture-samarin.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/samarin/workflow-business-samarin.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/samarin/workflow-sistem-samarin.svg"
+            },
+            "liveUrl": "https://samarin-hazel.vercel.app",
+            "screenshots": []
+        },
+        {
+            "id": "nivira-rapiin",
+            "title": "Browser-based Data Cleaner",
+            "summary": "Remove duplicates, normalize whitespace, standardize dates, and validate columns in CSV, TXT, TSV, XLSX, and Parquet files, all in the browser.",
+            "description": [
+                "Rapiin cleans messy spreadsheets and exports without uploading them: trimming spaces, normalizing N/A values, dropping empty rows, deduplicating, unifying date formats, and validating columns.",
+                "Cleaning rules can be saved and reloaded as JSON, and run in a fixed, predictable order. Column validation supports numbers, integers, dates, emails, phone numbers, NIK, and custom patterns, with required and unique checks.",
+                "Part of the nivira.space suite of free, privacy-first browser tools: no account, no backend, and a strict Content Security Policy that keeps files on the user's device. Every tool is bilingual (English and Indonesian) and prerendered with full SEO metadata, hreflang links, robots.txt, and sitemap.xml."
+            ],
+            "techStack": [
+                "React",
+                "Vite",
+                "Papa Parse",
+                "hyparquet",
+                "read/write-excel-file",
+                "fflate"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Deduplication",
+                    "description": "Remove duplicate rows by all or selected columns, keeping first or last."
+                },
+                {
+                    "title": "Date Standardization",
+                    "description": "Parse dmy/mdy/auto dates into one output format."
+                },
+                {
+                    "title": "Column Validation",
+                    "description": "Type, required, unique, and pattern checks with optional drop of invalid rows."
+                },
+                {
+                    "title": "Reusable JSON Rules",
+                    "description": "Save cleaning rules and load them alongside the file."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/rapiin/architecture-rapiin.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/rapiin/workflow-business-rapiin.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/rapiin/workflow-sistem-rapiin.svg"
+            },
+            "liveUrl": "https://rapiin-eight.vercel.app",
             "screenshots": []
         }
     ],

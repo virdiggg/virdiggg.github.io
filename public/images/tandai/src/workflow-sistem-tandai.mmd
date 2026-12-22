@@ -1,0 +1,16 @@
+flowchart TD
+    In(["File dropped"]) --> Size{"Within max file size?"}
+    Size -->|"No"| Err["Show size error"]
+    Size -->|"Yes"| Kind{"PDF?"}
+    Kind -->|"No"| Img["Decode image"] --> Fit["Downscale to ≤ 16 MP<br/>(iOS canvas limit)"]
+    Kind -->|"Yes"| Load["Load pdf.js lazily"] --> Pages["Count pages"]
+    Fit --> Render
+    Pages --> Render["Render page to canvas<br/>(PDF at 150 dpi)"]
+    Render --> Draw["Draw watermark text,<br/>pen strokes and boxes"]
+    Draw --> Type{"Source type"}
+    Type -->|"Image"| Blob["Encode JPG / PNG"]
+    Type -->|"PDF"| Jpeg["Encode page as JPEG"] --> Next{"More pages?"}
+    Next -->|"Yes"| Render
+    Next -->|"No"| Build["Build new PDF<br/>from page images"]
+    Blob --> Out(["Download, or add to ZIP"])
+    Build --> Out

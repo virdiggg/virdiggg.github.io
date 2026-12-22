@@ -1,0 +1,14 @@
+flowchart TD
+    Start(["Need to share an ID, statement or photo safely"]) --> Drop["Drop JPG, PNG, WebP or PDF files"]
+    Drop --> Mark{"What to add?"}
+    Mark -->|"Watermark"| Text["Type watermark text,<br/>pick colour, size, pattern"]
+    Mark -->|"Strike / redact"| Pen["Draw strike lines or<br/>black boxes over sensitive parts"]
+    Text --> Preview["Check the preview per page"]
+    Pen --> Preview
+    Preview --> Ok{"Looks right?"}
+    Ok -->|"No"| Mark
+    Ok -->|"Yes"| Many{"More than one file?"}
+    Many -->|"No"| One["Download the file"]
+    Many -->|"Yes"| Zip["Download all as ZIP"]
+    One --> Send(["Share the marked file"])
+    Zip --> Send

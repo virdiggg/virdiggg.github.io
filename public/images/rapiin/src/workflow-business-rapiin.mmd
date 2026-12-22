@@ -1,0 +1,11 @@
+flowchart TD
+    Start(["Messy export or spreadsheet"]) --> Drop["Drop the file<br/>(and saved config.json)"]
+    Drop --> Opts["Choose cleanup: trim, N/A words,<br/>empty rows, duplicates, date format"]
+    Opts --> Cols["Set column types: required,<br/>unique, if empty"]
+    Cols --> Run["Run cleanup"]
+    Run --> Report["Review report:<br/>removed, fixed, invalid rows"]
+    Report --> Ok{"Result OK?"}
+    Ok -->|"No"| Opts
+    Ok -->|"Yes"| Dl["Download clean file"]
+    Dl --> Save["Save rules as JSON"]
+    Save --> Use(["Import into the target system"])

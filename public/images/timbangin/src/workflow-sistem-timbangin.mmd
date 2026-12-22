@@ -1,0 +1,18 @@
+flowchart TD
+    In(["Dimensions, weight, qty,<br/>divisor, rounding, minimum"]) --> Valid{"All numbers > 0?"}
+    Valid -->|"No"| Hint["Show input hint"]
+    Valid -->|"Yes"| Vol["Volumetric = L × W × H / divisor"]
+    Vol --> Max["Billed per item = max(actual, volumetric)"]
+    Max --> Qty["Multiply by quantity"]
+    Qty --> Round{"Rounding rule"}
+    Round -->|"up"| Up["Round up per kg"]
+    Round -->|"tolerance"| Tol["Round up past tolerance"]
+    Round -->|"half"| Half["Round to nearest 0.5 kg"]
+    Round -->|"none"| None["Keep exact"]
+    Up --> Min
+    Tol --> Min
+    Half --> Min
+    None --> Min["Apply courier minimum weight"]
+    Min --> Cost{"Rate given?"}
+    Cost -->|"Yes"| Price(["Chargeable weight + cost"])
+    Cost -->|"No"| W(["Chargeable weight"])

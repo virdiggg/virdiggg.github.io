@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph Build["Build time (npm run build)"]
+        Vite["Vite build<br/>React app"]
+        Pre["scripts/prerender.mjs<br/>HTML per route + language"]
+        Seo["SEO output<br/>meta, hreflang, robots.txt, sitemap.xml"]
+        Env[".env<br/>VITE_* settings"]
+        Env -.-> Vite
+        Vite --> Pre --> Seo
+    end
+
+    Pre --> Host["Static hosting<br/>Vercel"]
+    Host -->|"HTML + JS + CSP<br/>connect-src 'self'"| UI
+
+    subgraph Browser["Browser (client-side only, no backend)"]
+        UI["Watermark editor UI<br/>React"]
+        I18n["i18n.js<br/>English / Indonesian"]
+        UI --> I18n
+        Src["source.js<br/>open image / PDF, export"]
+        Pdfjs["pdf.js<br/>page rendering (self-hosted)"]
+        Mark["mark.js<br/>text, pen strokes, boxes"]
+        Zip["fflate<br/>ZIP for multiple files"]
+        UI --> Src
+        Src --> Pdfjs
+        UI --> Mark
+        Src --> Zip
+    end
+
+    File[/"User's files"/] --> UI
+    UI --> Out[/"Downloaded result"/]

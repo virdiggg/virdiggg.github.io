@@ -1,0 +1,14 @@
+flowchart TD
+    Start(["Payday: payslips needed"]) --> Open["Open the generator"]
+    Open --> Co{"Company saved before?"}
+    Co -->|"No"| SetCo["Enter company name and logo"] --> Period
+    Co -->|"Yes"| Period["Pick period and currency"]
+    Period --> Rows{"How to add employees?"}
+    Rows -->|"Type"| Manual["Fill rows: salary,<br/>allowances, deductions, tax"]
+    Rows -->|"Import"| Import["Import a CSV list"]
+    Manual --> Preview["Check each slip preview"]
+    Import --> Preview
+    Preview --> Ok{"Correct?"}
+    Ok -->|"No"| Manual
+    Ok -->|"Yes"| Dl["Download one PDF or all as ZIP"]
+    Dl --> Send(["Send slips to employees"])

@@ -1,0 +1,17 @@
+flowchart TD
+    In(["Table + options + column rules"]) --> S1["1. Trim and collapse spaces,<br/>turn N/A words into empty"]
+    S1 --> S2["2. Drop empty rows"]
+    S2 --> S3{"3. Empty value?"}
+    S3 -->|"fill"| Fill["Fill with fill_with"]
+    S3 -->|"drop"| DropR["Drop the row"]
+    S3 -->|"keep"| S4
+    Fill --> S4["4. Parse dates (auto / dmy / mdy)<br/>and write date_format"]
+    S4 --> S5["5. Remove duplicates by chosen columns,<br/>keep first / last, ignore case"]
+    S5 --> S6{"6. Valid type, required,<br/>unique, pattern?"}
+    S6 -->|"Yes"| Keep["Keep row"]
+    S6 -->|"No"| Drop{"drop_invalid?"}
+    Drop -->|"Yes"| Rm["Remove and count"]
+    Drop -->|"No"| Flag["Keep and flag"]
+    Keep --> Out(["Write CSV / TSV / XLSX / Parquet<br/>+ report"])
+    Rm --> Out
+    Flag --> Out

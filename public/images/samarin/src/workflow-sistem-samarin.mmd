@@ -1,0 +1,17 @@
+flowchart TD
+    In(["File + job config"]) --> Match["Match job by file name<br/>(folders ignored)"]
+    Match --> Read["Read table: delimiter, header,<br/>skip, skip_footer, sheet, gzip"]
+    Read --> Miss{"Configured columns exist?"}
+    Miss -->|"No"| Warn["Warn about missing columns"]
+    Miss -->|"Yes"| Row["For each row and masked column"]
+    Row --> Linked{"link_by set?"}
+    Linked -->|"Yes"| Cache{"Key seen in link_group?"}
+    Cache -->|"Yes"| Reuse["Reuse the same mask"]
+    Cache -->|"No"| Gen
+    Linked -->|"No"| Gen["Generate: name, email, phone, NIK,<br/>uuid, number, regex, sequence, partial, empty"]
+    Gen --> Remember["Remember for the group"]
+    Reuse --> Next{"More rows?"}
+    Remember --> Next
+    Next -->|"Yes"| Row
+    Next -->|"No"| Write["Write with write_args + schema<br/>(CSV / TSV / XLSX / Parquet, gzip)"]
+    Write --> Out(["Download, or add to ZIP"])

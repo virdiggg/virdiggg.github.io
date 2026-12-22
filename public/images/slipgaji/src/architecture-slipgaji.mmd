@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph Build["Build time (npm run build)"]
+        Vite["Vite build<br/>React app"]
+        Pre["scripts/prerender.mjs<br/>HTML per route + language"]
+        Seo["SEO output<br/>meta, hreflang, robots.txt, sitemap.xml"]
+        Env[".env<br/>VITE_* settings"]
+        Env -.-> Vite
+        Vite --> Pre --> Seo
+    end
+
+    Pre --> Host["Static hosting<br/>Vercel"]
+    Host -->|"HTML + JS + CSP<br/>connect-src 'none'"| UI
+
+    subgraph Browser["Browser (client-side only, no backend)"]
+        UI["Payslip generator UI<br/>React"]
+        I18n["i18n.js<br/>English / Indonesian"]
+        UI --> I18n
+        List["list.js / files.js<br/>employee rows"]
+        Money["money.js<br/>totals + currency"]
+        Slip["Slip.jsx<br/>on-screen slip"]
+        Pdf["pdf.js<br/>jsPDF payslip"]
+        Zip["fflate<br/>ZIP of all slips"]
+        Store[("localStorage<br/>company name + logo")]
+        UI <--> Store
+        UI --> List --> Money
+        Money --> Slip
+        Money --> Pdf --> Zip
+    end
+
+    File[/"User's files"/] --> UI
+    UI --> Out[/"Downloaded result"/]

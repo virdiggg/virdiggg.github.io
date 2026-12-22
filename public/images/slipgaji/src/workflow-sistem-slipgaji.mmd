@@ -1,0 +1,12 @@
+flowchart TD
+    In(["Rows + company + period"]) --> Check{"Each row has a name<br/>and valid numbers?"}
+    Check -->|"No"| Mark["Highlight the row"]
+    Check -->|"Yes"| Sum["Compute earnings, deductions<br/>and take-home pay"]
+    Sum --> Text{"Text printable in<br/>the PDF font?"}
+    Text -->|"No"| Warn["Warn about unsupported characters"]
+    Text -->|"Yes"| Pdf["Draw slip with jsPDF<br/>(same layout as Slip.jsx)"]
+    Pdf --> More{"More employees?"}
+    More -->|"Yes"| Sum
+    More -->|"No"| N{"One slip or many?"}
+    N -->|"One"| One(["Save PDF"])
+    N -->|"Many"| Zip(["Pack PDFs into ZIP"])

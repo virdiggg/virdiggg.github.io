@@ -26,6 +26,9 @@ I enjoy designing systems that reduce operational overhead, automate repetitive 
 - 📦 Packagist Packages  
   https://packagist.org/users/virdiggg/packages
 
+- ☕ Support my work on Saweria  
+  https://saweria.co/virdiggg
+
 ---
 
 # Featured Projects
@@ -235,6 +238,168 @@ A single shared layout engine renders the live preview, PDF/PNG/JPEG downloads, 
 
 ---
 
+# nivira.space — Free Browser-based Tools
+
+A suite of free, privacy-first web tools. Every tool runs entirely in the browser with no account and no backend, and ships with a strict Content Security Policy so files never leave the user's device. All tools are bilingual (English and Indonesian), prerendered for SEO, and deployed as static sites on Vercel.
+
+`React` • `Vite` • `Canvas API` • `jsPDF` • `pdf.js` • `Papa Parse` • `hyparquet` • `fflate`
+
+| Tool | What it does | Live |
+|---|---|---|
+| **Tandatangan** — Signature Maker | Draw a signature and download it as PNG or PDF | https://nivira-tandatangan.vercel.app |
+| **Tandai** — Watermark & Redaction | Watermark, strike through, or black out parts of JPG, PNG, WebP, and PDF files | https://nivira-tandai.vercel.app |
+| **Kecilin** — Photo Compressor | Shrink photos to a maximum KB, width, or height for strict upload forms | https://nivira-kecilin.vercel.app |
+| **Nagihin** — Invoice Generator | Build invoices as PDF/PNG/JPEG, with a PDF API (see above) | https://invoice-fes.vercel.app |
+| **Slipgaji** — Payslip Generator | Generate PDF payslips for many employees at once | https://nivira-slipgaji.vercel.app |
+| **Timbangin** — Volumetric Weight Calculator | Compare actual vs. volumetric weight and the chargeable weight per Indonesian courier | https://nivira-timbangin.vercel.app |
+| **Kedaluwarsa** — Expiry & Batch Code Calculator | Calculate expiry dates, generate batch codes from patterns, and print labels | https://kedaluwarsa.vercel.app |
+| **Samarin** — Data Anonymizer | Mask personal data in CSV, TXT, TSV, XLSX, and Parquet files with JSON rules | https://samarin-hazel.vercel.app |
+| **Rapiin** — Data Cleaner | Deduplicate, trim, standardize dates, and validate columns in tabular files | https://rapiin-eight.vercel.app |
+
+## Diagrams
+
+All tools share the same build-and-deploy shape: Vite builds the React app, `scripts/prerender.mjs` writes HTML per route and language, and the static output is served from Vercel with a CSP that keeps processing in the browser.
+
+<details>
+<summary><b>Tandatangan — Signature Maker</b></summary>
+
+#### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandatangan/architecture-tandatangan.svg)
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandatangan/workflow-business-tandatangan.svg)
+
+#### System Workflow
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandatangan/workflow-sistem-tandatangan.svg)
+
+</details>
+
+<details>
+<summary><b>Tandai — Watermark & Redaction</b></summary>
+
+#### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandai/architecture-tandai.svg)
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandai/workflow-business-tandai.svg)
+
+#### System Workflow
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandai/workflow-sistem-tandai.svg)
+
+</details>
+
+<details>
+<summary><b>Kecilin — Photo Compressor</b></summary>
+
+#### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kecilin/architecture-kecilin.svg)
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kecilin/workflow-business-kecilin.svg)
+
+#### System Workflow
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kecilin/workflow-sistem-kecilin.svg)
+
+</details>
+
+<details>
+<summary><b>Slipgaji — Payslip Generator</b></summary>
+
+#### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/slipgaji/architecture-slipgaji.svg)
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/slipgaji/workflow-business-slipgaji.svg)
+
+#### System Workflow
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/slipgaji/workflow-sistem-slipgaji.svg)
+
+</details>
+
+<details>
+<summary><b>Timbangin — Volumetric Weight Calculator</b></summary>
+
+#### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/timbangin/architecture-timbangin.svg)
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/timbangin/workflow-business-timbangin.svg)
+
+#### System Workflow
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/timbangin/workflow-sistem-timbangin.svg)
+
+</details>
+
+<details>
+<summary><b>Kedaluwarsa — Expiry & Batch Code Calculator</b></summary>
+
+#### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kedaluwarsa/architecture-kedaluwarsa.svg)
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kedaluwarsa/workflow-business-kedaluwarsa.svg)
+
+#### System Workflow
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kedaluwarsa/workflow-sistem-kedaluwarsa.svg)
+
+</details>
+
+<details>
+<summary><b>Samarin — Data Anonymizer</b></summary>
+
+#### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/samarin/architecture-samarin.svg)
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/samarin/workflow-business-samarin.svg)
+
+#### System Workflow
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/samarin/workflow-sistem-samarin.svg)
+
+</details>
+
+<details>
+<summary><b>Rapiin — Data Cleaner</b></summary>
+
+#### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/rapiin/architecture-rapiin.svg)
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/rapiin/workflow-business-rapiin.svg)
+
+#### System Workflow
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/rapiin/workflow-sistem-rapiin.svg)
+
+</details>
+
+If these tools help you, you can support their development on [Saweria](https://saweria.co/virdiggg) ☕
+
+---
+
 # Open Source Projects
 
 ## CodeIgniter 3 Modded
@@ -377,5 +542,9 @@ I enjoy building systems that:
 
 <a href="https://www.linkedin.com/in/virdi-gunawan-a61026125/">
   <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
+</a>
+
+<a href="https://saweria.co/virdiggg">
+  <img src="https://img.shields.io/badge/Saweria-FAAE2B?style=for-the-badge&logo=buymeacoffee&logoColor=black" />
 </a>
 </p>

@@ -1,0 +1,15 @@
+flowchart TD
+    Down(["Pointer down"]) --> New["Start a new stroke<br/>with colour and nib"]
+    New --> Move["Pointer move"]
+    Move --> Add["Add point with time<br/>and pressure"]
+    Add --> Width["Compute stroke width<br/>from speed / pressure"]
+    Width --> Paint["Paint newest curve segment<br/>on the canvas"]
+    Paint --> More{"Pointer up?"}
+    More -->|"No"| Move
+    More -->|"Yes"| Tail["Paint stroke tail<br/>and store stroke"]
+    Tail --> Exp{"Export requested?"}
+    Exp -->|"No"| Down
+    Exp -->|"PNG"| Bounds["Crop to stroke bounds"] --> ToPng["Redraw on canvas<br/>toBlob PNG"]
+    Exp -->|"PDF"| ToPdf["Write vector PDF<br/>from stroke paths"]
+    ToPng --> Save(["Save file locally"])
+    ToPdf --> Save

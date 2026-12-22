@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph Build["Build time (npm run build)"]
+        Vite["Vite build<br/>React app"]
+        Pre["scripts/prerender.mjs<br/>HTML per route + language"]
+        Seo["SEO output<br/>meta, hreflang, robots.txt, sitemap.xml"]
+        Env[".env<br/>VITE_* settings"]
+        Env -.-> Vite
+        Vite --> Pre --> Seo
+    end
+
+    Pre --> Host["Static hosting<br/>Vercel"]
+    Host -->|"HTML + JS + CSP<br/>connect-src 'none'"| UI
+
+    subgraph Browser["Browser (client-side only, no backend)"]
+        UI["Anonymizer UI<br/>React"]
+        I18n["i18n.js<br/>English / Indonesian"]
+        UI --> I18n
+        Tables["tables.js<br/>read / write CSV, TSV, TXT, XLSX, Parquet, gzip"]
+        Detect["detect.js<br/>guess delimiter, header, PII columns"]
+        Jobs["jobs.js<br/>JSON config per file"]
+        Mask["mask.js + dummies.js<br/>maskers, link groups"]
+        Libs["Papa Parse, hyparquet,<br/>read/write-excel-file, fflate"]
+        UI --> Tables
+        Tables --> Detect --> Jobs
+        Jobs --> Mask
+        Tables -.-> Libs
+    end
+
+    File[/"Data files + config.json"/] --> UI
+    UI --> Out[/"Downloaded result"/]

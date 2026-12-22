@@ -1,0 +1,12 @@
+flowchart TD
+    Start(["Upload form rejects a large photo"]) --> Drop["Drop one or more photos"]
+    Drop --> Limit["Set limits: max KB,<br/>max width, max height"]
+    Limit --> Fmt["Pick output format<br/>(auto, JPG, PNG, WebP)"]
+    Fmt --> Run["Compress"]
+    Run --> Res{"Every photo fits?"}
+    Res -->|"No"| Limit
+    Res -->|"Yes"| Many{"More than one photo?"}
+    Many -->|"No"| One["Download the photo"]
+    Many -->|"Yes"| Zip["Download all as ZIP"]
+    One --> Up(["Upload to the form"])
+    Zip --> Up
