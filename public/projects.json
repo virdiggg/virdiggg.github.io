@@ -617,6 +617,12 @@
             "githubLink": "https://github.com/virdiggg/masking-duckdb"
         },
         {
+            "id": "activemq-wrapper",
+            "title": "ActiveMQ Wrapper",
+            "summary": "Queues, a scheduler, and beat on top of Apache ActiveMQ, usable from any language over HTTP or with a zero-dependency CLI. Backed by a single SQLite file instead of a database server, it gives per-environment token isolation (local, UAT, PRD), at-least-once delivery with exponential retries and dead-letter queues, broker-outage buffering, cron-style beat jobs, a bilingual monitoring dashboard, and ready-made clients for PHP and Node, deployable with systemd or Podman.",
+            "githubLink": "https://github.com/virdiggg/activemq-wrapper"
+        },
+        {
             "id": "zst-converter",
             "title": "ZST Converter",
             "summary": "Lightweight Python CLI that compresses a file to Zstandard on the fly and streams the output to stdout, enabling disk-free pipelines such as piping backups over SSH or uploading directly to S3. Supports compression levels 1–22, multi-threaded compression, and produces standard zstd frames with content size and checksum.",

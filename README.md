@@ -452,6 +452,23 @@ Config-driven data masking CLI for CSV, TXT, Parquet, and Excel files built on D
 
 ---
 
+## ActiveMQ Wrapper
+
+Queues, a scheduler, and beat on top of Apache ActiveMQ, usable from any language over HTTP or with the `active-wrapper` command. No database server needed, just one SQLite file.
+
+- HTTP API plus a single-file, zero-dependency CLI (Python 3.8+), so laptops need no ActiveMQ or Java
+- Per-environment tokens (local, UAT, PRD): the token decides the env, and PRD must run on its own server
+- At-least-once delivery with exponential retries and dead-letter queues
+- Jobs persisted in SQLite, so a broker outage does not lose them
+- Beat (cron-style scheduled jobs), delayed sends, and cleanup via the scheduler
+- Bilingual (English and Indonesian) monitoring dashboard and interactive API docs
+- Copy-ready clients for PHP and Node, with examples for Laravel, Go, Python, and curl
+- Deployable with systemd or Podman
+
+🔗 https://github.com/virdiggg/activemq-wrapper
+
+---
+
 ## ZST Converter
 
 Lightweight Python CLI that compresses a file to Zstandard on the fly and streams the output to stdout, so nothing touches the disk unless you redirect it.
