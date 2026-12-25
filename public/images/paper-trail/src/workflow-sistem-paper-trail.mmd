@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor A as Approver
+    participant W as Next.js
+    participant G as Go API
+    participant DB as PostgreSQL
+    participant R as Redis
+    participant C as Celery worker
+    participant S as Storage (disk / S3)
+    participant P as Pusher
+
+    A->>W: Approve last step
+    W->>G: POST /approvals/:id/approve
+    G->>DB: Step approved, version Published,<br/>old version Obsolete
+    G->>R: Dispatch watermark job (high priority)
+    G-->>W: OK
+    G->>P: Notification to owner's private channel
+    R->>C: Consume job
+    C->>S: Read original file
+    C->>C: Stamp watermark, append approval sheet + QR
+    C->>S: Save served file
+    C->>DB: Activity log
+    C->>P: List refresh event
+    P-->>A: Real-time update
+
+    Note over W,G: Later, someone downloads it
+    A->>W: Download
+    W->>G: GET file
+    G->>DB: Audit log (view / download, IP, browser)
+    G->>S: Read file
+    G-->>A: PDF, personalized watermark if the type requires it

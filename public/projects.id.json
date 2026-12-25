@@ -386,6 +386,51 @@
                     "description": "Simpan aturan pembersihan dan muat bersama file-nya."
                 }
             ]
+        },
+        "paper-trail": {
+            "title": "Sistem Distribusi Kebijakan & Dokumen Internal",
+            "summary": "Platform dokumen terkendali untuk SOP, kebijakan, instruksi kerja, dan formulir. Dokumen berjalan dari draft, melewati approval bertingkat, sampai terbit. Setiap salinan diberi watermark dan lembar approval dengan QR code yang bisa dipindai siapa saja untuk mengecek apakah cetakan itu masih versi yang berlaku. Versi lama otomatis menjadi obsolete, dan setiap kali dokumen dibuka atau diunduh tercatat.",
+            "description": [
+                "Paper Trail menggantikan kebiasaan mengedarkan SOP dan kebijakan sebagai file lepas di shared folder. Setiap dokumen punya pemilik, kategori, nomor otomatis (misalnya SOP-IT-2026-105), cakupan akses, serta tanggal berlaku dan kedaluwarsa, dan hanya bisa diubah lewat versi baru.",
+                "Alur approval diatur di halaman master approval. Alur yang paling spesifik yang dipakai (orang, lalu level, lalu departemen, lalu kategori), dan setiap langkah memilih approver berdasarkan rentang level di departemen pengaju, departemen tertentu seperti QA, atau satu karyawan tertentu, dengan syarat cukup satu atau harus semua. Approver ditetapkan dan disimpan saat dokumen diajukan, sehingga perubahan master tidak memengaruhi dokumen yang sedang direview. Approval yang terlambat memicu pengingat lalu eskalasi ke atasan, dan approver yang cuti bisa mendelegasikan.",
+                "API Go tetap responsif karena pekerjaan file diserahkan ke worker Celery berbasis Python lewat Redis: file Word dikonversi ke PDF dengan LibreOffice, teks diekstrak untuk pencarian full-text dan perbandingan versi, dan setiap file yang disajikan diberi watermark status atau klasifikasi. Saat approval terakhir, worker menambahkan lembar approval dengan QR code yang membuka halaman verifikasi publik, dan versi sebelumnya, termasuk dokumen yang digantikannya, menjadi obsolete. Pemiliknya dan semua orang yang pernah membukanya diberi notifikasi.",
+                "Dokumen yang terbit bisa mewajibkan konfirmasi sudah dibaca dari departemen tertentu, dan bisa dibagikan ke luar perusahaan lewat short link berpassword dengan masa berlaku, dibuka di viewer browser khusus baca yang mencantumkan IP dan waktu pembaca. Data karyawan disinkronkan dari sistem HR, file disimpan di volume lokal atau bucket yang kompatibel dengan S3, dan seluruh stack berjalan di Podman."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Approval Bertingkat yang Bisa Diatur",
+                    "description": "Alur dicocokkan berdasarkan orang, level, departemen, atau kategori. Setiap langkah memilih approver berdasarkan rentang level atau nama, dengan keputusan ANY / ALL, lewati otomatis, dan langkah tambahan yang bisa disisipkan saat review berjalan."
+                },
+                {
+                    "title": "SLA Approval, Eskalasi & Delegasi",
+                    "description": "Approver diingatkan sesuai jadwal, langkah yang terlambat dieskalasi ke atasan, dan approver yang cuti bisa mendelegasikan approval."
+                },
+                {
+                    "title": "Versi & Obsolete Otomatis",
+                    "description": "Versi yang sudah terbit tidak bisa diubah. Menerbitkan versi baru, atau dokumen yang menggantikan dokumen lain, membuat versi lama obsolete dan memberi tahu semua yang pernah membacanya."
+                },
+                {
+                    "title": "Salinan Terkendali dengan Verifikasi QR",
+                    "description": "Setiap PDF yang terbit dilengkapi lembar approval dengan QR code. Memindainya menunjukkan apakah salinan itu versi yang berlaku, lengkap dengan approver dan tanggalnya."
+                },
+                {
+                    "title": "Watermark & Jejak Audit Lengkap",
+                    "description": "Watermark status dan klasifikasi, watermark personal opsional berisi nama, waktu, dan IP di setiap unduhan, serta log audit untuk setiap kali dokumen dibuka dan diunduh."
+                },
+                {
+                    "title": "Konfirmasi Sudah Dibaca",
+                    "description": "Departemen tertentu diminta mengonfirmasi sudah membaca setiap versi yang terbit, dipantau di halaman Must Read."
+                },
+                {
+                    "title": "Berbagi ke Luar dengan Aman",
+                    "description": "Short link berpassword dengan masa berlaku, token baca 30 menit, batas percobaan password, dan salinan khusus baca tanpa cache yang mencantumkan IP pembaca."
+                },
+                {
+                    "title": "Storage Fleksibel & Sinkron HR",
+                    "description": "File di volume lokal atau bucket yang kompatibel dengan S3 (AWS S3, MinIO, SeaweedFS), serta karyawan, jabatan, dan level yang disinkronkan dari sistem HR."
+                }
+            ],
+            "note": "Screenshot diambil dari environment lokal dengan data contoh hasil seed. Semua nama dan dokumen fiktif."
         }
     },
     "openSource": {

@@ -1,0 +1,46 @@
+flowchart TB
+    Users(["Employees, approvers, admins"])
+    Guest(["External reader<br/>share link + password"])
+    Scan(["Anyone scanning<br/>the QR on a printout"])
+
+    subgraph Web["web: Next.js (standalone)"]
+        UI["React UI<br/>documents, approvals, admin"]
+        Viewer["pdf.js viewer<br/>/v/code, /verify/code"]
+    end
+    Users --> UI
+    Guest --> Viewer
+    Scan --> Viewer
+
+    subgraph Api["api: Go (Gin + GORM)"]
+        Rest["REST API /api/v1<br/>JWT, login guard, OpenAPI"]
+        Sched["Scheduler (Redis lock)<br/>SLA reminders, escalation,<br/>expiry reminders, e-mail outbox"]
+    end
+    UI -->|"internal network only"| Rest
+    Viewer --> Rest
+
+    Redis[("Redis<br/>cache, view tokens, Celery broker")]
+    Rest -->|"job via worker/main.py"| Redis
+
+    subgraph Worker["worker + beat: Python Celery"]
+        Celery["Celery worker<br/>high / low priority"]
+        Beat["Celery beat<br/>expired document scan"]
+        Tasks["LibreOffice: Word to PDF<br/>text extraction for search<br/>watermark + approval sheet with QR"]
+        Celery --> Tasks
+    end
+    Redis --> Celery
+    Beat --> Redis
+
+    subgraph Data["Data"]
+        DB[("PostgreSQL<br/>documents, versions, approvals,<br/>audit log, notifications")]
+        Store[("File storage<br/>local volume or S3<br/>AWS S3, MinIO, SeaweedFS")]
+    end
+    Rest --> Data
+    Celery --> Data
+
+    HR["HR system<br/>employee sync"]
+    Pusher["Pusher / soketi<br/>private user channels"]
+    Mail["SMTP"]
+    Rest --> HR
+    Rest --> Pusher
+    Celery --> Pusher
+    Sched --> Mail

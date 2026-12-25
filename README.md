@@ -137,6 +137,61 @@ The system generates every part of the Dokumen Informasi Produk (DIP) from one c
 
 ---
 
+## Internal Policy & Document Distribution System (Paper Trail)
+
+### Overview
+
+A controlled-document platform for SOPs, policies, work instructions, and forms.
+
+Documents move from draft through configurable multi-level approval to publication. Every published copy is watermarked and carries an approval sheet with a QR code that anyone can scan to check whether a printout is still the current version; older versions become obsolete automatically, and every view and download is recorded.
+
+### Key Highlights
+
+- Master approval flows matched by person, level, department, or category, with ANY / ALL steps
+- Approval reminders, escalation to superiors, and delegation while on leave
+- Immutable published versions with automatic obsolescence and notifications to past readers
+- QR-verified approval sheet appended to every published PDF
+- Status, classification, and personalized watermarks, plus a full view / download audit log
+- Read acknowledgement per department and password-protected external share links
+- Word to PDF conversion and full-text search through a Python Celery worker
+- Local or S3-compatible storage (AWS S3, MinIO, SeaweedFS), HR employee sync, Podman deployment
+
+### Tech Stack
+
+`Go (Gin + GORM)` • `Next.js` • `Python` • `Celery` • `Redis` • `PostgreSQL` • `LibreOffice` • `S3 / SeaweedFS` • `Pusher` • `Podman`
+
+### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/architecture-paper-trail.svg)
+
+### Workflow
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/workflow-business-paper-trail.svg)
+
+#### System Workflow
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/workflow-sistem-paper-trail.svg)
+
+### Screenshots
+
+| Dashboard | Document List |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/paper-trail-1.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/paper-trail-2.png) |
+
+| Master Approval | Audit Log |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/paper-trail-3.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/paper-trail-5.png) |
+
+| QR Verification Page | Approval Sheet (published PDF) |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/paper-trail-4.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/paper-trail-6.png) |
+
+> Screenshots use seeded sample data; all names and documents are fictional.
+
+---
+
 ## Log & Performance Tracker
 
 ### Overview

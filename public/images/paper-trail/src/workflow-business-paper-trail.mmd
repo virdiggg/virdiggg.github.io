@@ -1,0 +1,17 @@
+flowchart TB
+    A["Owner creates a document<br/>PDF or Word, category, access, expiry"] --> B["Number generated<br/>e.g. SOP-IT-2026-105"]
+    B --> C["Draft, watermarked DRAFT"]
+    C --> D["Submit for approval"]
+    D --> E["Matching flow picked<br/>person > level > department > category"]
+    E --> F{"Approval step<br/>ANY or ALL approvers"}
+    F -->|"reminder, then escalation<br/>to superiors if late"| F
+    F -->|"rejected with note"| G["Needs revision"] --> C
+    F -->|"next step"| F
+    F -->|"last step approved"| H["Published<br/>approval sheet + QR appended"]
+    H --> I["Previous version and<br/>superseded documents become Obsolete"]
+    I --> J["Owner and past readers notified"]
+    H --> K["Departments confirm they read it<br/>(read acknowledgement)"]
+    H --> L["Password share link<br/>for external readers"]
+    H --> M{"Expiry date reached?"}
+    M -->|"yes"| N["Expired, owner reminded beforehand"]
+    H -.->|"new version"| C
