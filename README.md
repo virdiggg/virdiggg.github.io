@@ -124,13 +124,21 @@ The system generates every part of the Dokumen Informasi Produk (DIP) from one c
 
 ### Screenshots
 
-| PDF Viewer | PDF Password |
+| Dashboard | DIP List |
 |---|---|
 | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-1.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-2.png) |
 
-| Dashboard | Master Formula |
+| Merge PDF (background job) | PDF Process Status |
 |---|---|
 | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-3.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-4.png) |
+
+| Approval Flows | PDF Password (share link) |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-5.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-6.png) |
+
+| Encrypted PDF Viewer with Search |
+|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-7.png) |
 
 > **Confidentiality Notice**  
 > Due to NDA and BPOM compliance requirements, organization names, product names, and production credentials have been redacted. Screenshots use staging data only.
