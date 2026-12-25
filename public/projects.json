@@ -20,21 +20,25 @@
             "description": [
                 "This project is an event-driven media automation pipeline born from a personal challenge to modernize the \"Golden Era\" of fansubbing (2010–2015). Historically, media localization was bottlenecked by a rigid division of labor between creative roles (translators, timers, typesetters) and technical roles (encoders, uploaders).",
                 "Instead of replacing human translators with AI, the system preserves human-driven localization quality throughout the fansubbing workflow. Although AI can assist with subtitle translation, the localization process was intentionally kept human-supervised to preserve contextual meaning, cultural nuance, and creative intent from the original media.",
-                "The platform instead focuses on automating the entire technical delivery pipeline, including encoding, muxing, verification, and release distribution. By replacing traditionally manual technical operations with a programmatic workflow, the system significantly reduces the operational workload required for a single release, allowing staff members to focus exclusively on creative tasks such as translation, timing, and typesetting."
+                "The platform instead focuses on automating the entire technical delivery pipeline, including encoding, muxing, verification, and release distribution. By replacing traditionally manual technical operations with a programmatic workflow, the system significantly reduces the operational workload required for a single release, allowing staff members to focus exclusively on creative tasks such as translation, timing, and typesetting.",
+                "The latest revision hardens the platform for daily use: a server-verified puzzle captcha with login lockout and rate limiting protects the staff area, uploads are validated before they reach the worker, failed jobs are preserved instead of lost, and the whole stack (web, worker, scheduler, Redis, PostgreSQL) starts with a single Podman command."
             ],
             "techStack": [
                 "FastAPI",
+                "Jinja2",
                 "PostgreSQL",
                 "Celery",
                 "Redis",
                 "FFmpeg",
                 "MKVToolNix",
-                "Pusher"
+                "libtorrent",
+                "Pusher",
+                "Podman"
             ],
             "keyFeatures": [
                 {
                     "title": "Automated Staff Workflow",
-                    "description": "Streamlined pipeline for torrent ingestion, asset validation, queue orchestration, and release processing."
+                    "description": "Staff upload a .torrent and an asset zip (subtitles, fonts, config.json); the worker downloads, optionally encodes, muxes, and publishes the release without further input."
                 },
                 {
                     "title": "Standardized Media Handling",
@@ -42,15 +46,23 @@
                 },
                 {
                     "title": "Parallel Queue Processing",
-                    "description": "Robust queue-based architecture capable of processing multiple release jobs simultaneously to optimize throughput."
+                    "description": "Separate Celery queues for download, mux, and background jobs, with an encode slot limit so heavy FFmpeg jobs never starve the rest of the pipeline."
                 },
                 {
                     "title": "Automated Release Distribution",
-                    "description": "Fully hands-off upload and release delivery workflow natively integrated with the Pixeldrain API."
+                    "description": "Hands-off upload to Pixeldrain, with optional Google Drive and S3-compatible storage (R2, MinIO, Wasabi) as additional mirrors."
                 },
                 {
-                    "title": "Real-time Sync & Notifications",
-                    "description": "Instant release feed synchronization for end-user dashboards alongside automated Discord bot channel notifications."
+                    "title": "Real-time Control Center",
+                    "description": "Live job logs, encode progress, and worker task status on the staff dashboard via Pusher, plus Discord notifications and an instantly refreshed public release feed."
+                },
+                {
+                    "title": "Hardened Access & Uploads",
+                    "description": "Server-generated puzzle captcha, login lockout, rate limiting, session cookies, and strict validation of torrent and zip uploads."
+                },
+                {
+                    "title": "Resilient & Easy to Deploy",
+                    "description": "Failed jobs move to a recovery folder, muxed files are kept when uploads fail, release data is partitioned and cached in Redis, and the full stack runs with one Podman script."
                 }
             ],
             "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/architecture-fansub.drawio.png",
@@ -59,12 +71,14 @@
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/workflow-sistem-fansub.drawio.png"
             },
             "screenshots": [
-                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/user-1.png",
-                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/user-2.png",
-                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/staff-1.png",
-                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/staff-2.png",
-                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/staff-3.png"
-            ]
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-1.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-2.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-3.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-4.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-5.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-6.png"
+            ],
+            "note": "Screenshots are taken from a local environment with seeded sample data. Series titles and download links are fictional."
         },
         {
             "id": "dip-pdf-generator",
@@ -76,7 +90,8 @@
                 "Previously, staff created and validated documents by hand, so revisions to formulas, product names, or brand information had to be repeated across many sections and files. Centralized relational data mapping removed that cross-checking: every dependent section is regenerated from the same source after a revision.",
                 "The second version rebuilt the platform as a monorepo. The web application moved to Laravel 13 with Inertia and React, and the Python side became a dedicated Celery worker. Laravel now sends Celery tasks straight to Redis, replacing the old chain of Laravel queue, Python dispatcher script, and Celery queue. Each task is tracked in the database (pending, processing, done or failed) and reported to users in real time through private Pusher channels.",
                 "Lab documents that feed the DIP (stability tests, metal and microbial tests, certificates of analysis, LPP / LPK, meskos) are now managed as modules inside the platform, each with its own approval flow and WhatsApp and email notifications. Managers can also approve from other internal systems through an API or a signed single sign-on link, without logging in to the DIP application.",
-                "Data is split across two PostgreSQL databases: one for the application (users, roles, menus, approvals, notifications) and one for confidential DIP data, which can run on a separate server. Finished PDFs are shared through short links protected by a password and opened in a viewer that streams the file encrypted, which keeps it out of reach of download managers and removes the dependency on Google Drive."
+                "Data is split across two PostgreSQL databases: one for the application (users, roles, menus, approvals, notifications) and one for confidential DIP data, which can run on a separate server. Finished PDFs are shared through short links protected by a password and opened in a viewer that streams the file encrypted, which keeps it out of reach of download managers and removes the dependency on Google Drive.",
+                "The latest release adds the controls needed for daily regulated use: an audit log of user actions, data changes, logins, and public PDF access; TOTP two-step verification that can be required per role; scheduled reminders for expiring BPOM notification numbers (NA) and for approvals that sit too long, with escalation to the approver's manager; approval flows with parallel steps; revocable, time-limited PDF links with an access history; Excel and PDF exports; S3-compatible storage; and encrypted backups."
             ],
             "techStack": [
                 "PHP (Laravel 13)",
@@ -89,6 +104,7 @@
                 "Playwright",
                 "LibreOffice",
                 "Pusher",
+                "S3 / SeaweedFS",
                 "Podman"
             ],
             "keyFeatures": [
@@ -106,7 +122,7 @@
                 },
                 {
                     "title": "QC and R&D Modules with Approvals",
-                    "description": "Stability, metal, and microbial tests, COA, LPP / LPK, and meskos are managed in-app. Approvers are notified by WhatsApp and email, and approved documents are locked."
+                    "description": "Stability, metal, and microbial tests, COA, LPP / LPK, and meskos are managed in-app. Approval flows support parallel steps within a level, approvers are notified by WhatsApp and email, and approved documents are locked."
                 },
                 {
                     "title": "Document Consolidation",
@@ -114,15 +130,27 @@
                 },
                 {
                     "title": "Encrypted PDF Viewer",
-                    "description": "Short link, password, then a one-time token bound to IP and user agent. The PDF is streamed AES-GCM encrypted and rendered with pdf.js, loading the first pages first."
+                    "description": "Short link, password, then a one-time token bound to IP and user agent. The PDF is streamed AES-GCM encrypted in ranged chunks and rendered with pdf.js, with the first pages shown immediately and search highlighted on the exact word."
                 },
                 {
                     "title": "Split, Encrypted Data",
-                    "description": "Application data and confidential DIP data live in separate databases, and production runs from an encrypted .env with the key kept as a Podman secret."
+                    "description": "Application data and confidential DIP data live in separate databases, files can sit on local disk or S3-compatible storage (SeaweedFS), production runs from an encrypted .env, and backups of both databases and files are encrypted."
                 },
                 {
                     "title": "Integrations and Single Sign-On",
                     "description": "An approval API and signed, one-time SSO links let other internal systems approve or log users in without a second password. The interface is available in Indonesian and English."
+                },
+                {
+                    "title": "Reminders and Escalation",
+                    "description": "Daily reminders for NA numbers about to expire (90, 30, 7 days by default, sent once per threshold) and for pending approvals, escalating to the approver's manager after a set number of days."
+                },
+                {
+                    "title": "Controlled PDF Sharing",
+                    "description": "Each shared link shows its view count and access history (opened, wrong password, viewed, rejected), can be given an expiry date, and can be revoked instantly."
+                },
+                {
+                    "title": "Audit Log, 2FA and Exports",
+                    "description": "Every action, data change, login, and public PDF access is logged with confidential values masked. TOTP two-step verification with recovery codes can be enforced per role, and lists export to Excel or PDF using the active filters."
                 }
             ],
             "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/architecture-dip.svg",
@@ -138,7 +166,10 @@
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-4.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-5.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-6.png",
-                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-7.png"
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-7.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-8.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-9.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-10.png"
             ]
         },
         {

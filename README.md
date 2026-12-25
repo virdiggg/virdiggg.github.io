@@ -46,14 +46,16 @@ By automating the entire technical delivery pipeline — including encoding, mux
 ### Key Highlights
 
 - Automated torrent ingestion and release orchestration
-- Parallel queue-based media processing
+- Parallel queue-based media processing with an encode slot limit
 - Programmatic subtitle, font, chapter, and CRC32 handling
-- Integrated Pixeldrain release distribution
-- Real-time synchronization and Discord notifications
+- Pixeldrain release distribution, with optional Google Drive and S3-compatible mirrors
+- Real-time control center (live logs, encode progress, worker tasks) and Discord notifications
+- Server-verified puzzle captcha, login lockout, rate limiting, and strict upload validation
+- One-command Podman deployment (web, worker, beat, Redis, PostgreSQL)
 
 ### Tech Stack
 
-`FastAPI` • `PostgreSQL` • `Celery` • `Redis` • `FFmpeg` • `MKVToolNix` • `Pusher`
+`FastAPI` • `Jinja2` • `PostgreSQL` • `Celery` • `Redis` • `FFmpeg` • `MKVToolNix` • `libtorrent` • `Pusher` • `Podman`
 
 ### System Architecture
 
@@ -71,17 +73,19 @@ By automating the entire technical delivery pipeline — including encoding, mux
 
 ### Screenshots
 
-| User Feed | User Feed |
-|---|---|
-| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/user-1.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/user-2.png) |
+> Taken from a local environment with seeded sample data. Series titles and download links are fictional.
 
-| Staff Dashboard | Staff Dashboard |
+| Release Feed | Release Links |
 |---|---|
-| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/staff-1.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/staff-2.png) |
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-1.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-2.png) |
 
-| Staff Dashboard with Queue Running |
-|---|
-| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/staff-3.png) |
+| Category List | Staff Login with Puzzle Captcha |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-3.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-4.png) |
+
+| Staff Control Center | Control Center with Jobs Running |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-5.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-6.png) |
 
 ---
 
@@ -100,13 +104,17 @@ The system generates every part of the Dokumen Informasi Produk (DIP) from one c
 - QC & R&D modules (stability, metal and microbial tests, COA, LPP / LPK, meskos) with WhatsApp & email approvals
 - Two PostgreSQL databases: application data and confidential DIP data (can run on a separate server)
 - Encrypted PDF viewer: short link + password, one-time token bound to IP and user agent, AES-GCM stream rendered by pdf.js
+- Approval flows with parallel steps, plus reminders and escalation for approvals that sit too long
+- Daily reminders for BPOM notification numbers (NA) that are about to expire
+- Revocable, time-limited PDF links with view counts and access history
+- Audit log (actions, data changes, logins, public PDF access), TOTP two-step verification, and Excel / PDF exports
 - Approval API and signed single sign-on links for other internal systems
 - Real-time updates over private Pusher channels, Indonesian / English interface
-- Runs on Podman (FrankenPHP, Caddy, Redis, Postgres) with an encrypted `.env` in production
+- Runs on Podman (FrankenPHP, Caddy, Redis, Postgres), with local or S3-compatible storage (SeaweedFS), encrypted backups, and an encrypted `.env` in production
 
 ### Tech Stack
 
-`Laravel 13` • `Inertia + React` • `Python` • `Celery` • `Redis` • `PostgreSQL` • `FrankenPHP` • `Playwright` • `LibreOffice` • `Pusher` • `Podman`
+`Laravel 13` • `Inertia + React` • `Python` • `Celery` • `Redis` • `PostgreSQL` • `FrankenPHP` • `Playwright` • `LibreOffice` • `Pusher` • `S3 / SeaweedFS` • `Podman`
 
 ### System Architecture
 
@@ -128,17 +136,21 @@ The system generates every part of the Dokumen Informasi Produk (DIP) from one c
 |---|---|
 | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-1.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-2.png) |
 
-| Merge PDF (background job) | PDF Process Status |
+| My Approvals (Escalated) | Approval Flows with Parallel Steps |
 |---|---|
 | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-3.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-4.png) |
 
-| Approval Flows | PDF Password (share link) |
+| PDF Process Status | PDF Link Control & Access History |
 |---|---|
 | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-5.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-6.png) |
 
-| Encrypted PDF Viewer with Search |
-|---|
-| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-7.png) |
+| PDF Password | Encrypted PDF Viewer with Search |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-7.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-8.png) |
+
+| Audit Log | Two-step Verification Setup |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-9.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-10.png) |
 
 > **Confidentiality Notice**  
 > Due to NDA and BPOM compliance requirements, organization names, product names, and production credentials have been redacted. Screenshots use staging data only.

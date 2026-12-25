@@ -6,12 +6,13 @@
             "description": [
                 "Proyek ini adalah pipeline otomasi media berbasis event yang lahir dari tantangan pribadi untuk memodernisasi \"Era Emas\" fansub (2010–2015). Dulu, lokalisasi media terhambat oleh pembagian kerja yang kaku antara peran kreatif (translator, timer, typesetter) dan peran teknis (encoder, uploader).",
                 "Alih-alih mengganti translator manusia dengan AI, sistem ini menjaga kualitas lokalisasi oleh manusia di seluruh alur kerja fansub. Meskipun AI bisa membantu menerjemahkan subtitle, proses lokalisasi sengaja tetap diawasi manusia agar makna konteks, nuansa budaya, dan maksud kreatif dari media aslinya tetap terjaga.",
-                "Platform ini justru berfokus mengotomasi seluruh pipeline pengiriman teknis, termasuk encoding, muxing, verifikasi, dan distribusi rilis. Dengan mengganti operasi teknis yang biasanya manual menjadi alur kerja terprogram, beban operasional untuk satu rilis berkurang drastis, sehingga staf bisa fokus sepenuhnya pada pekerjaan kreatif seperti penerjemahan, timing, dan typesetting."
+                "Platform ini justru berfokus mengotomasi seluruh pipeline pengiriman teknis, termasuk encoding, muxing, verifikasi, dan distribusi rilis. Dengan mengganti operasi teknis yang biasanya manual menjadi alur kerja terprogram, beban operasional untuk satu rilis berkurang drastis, sehingga staf bisa fokus sepenuhnya pada pekerjaan kreatif seperti penerjemahan, timing, dan typesetting.",
+                "Revisi terbaru membuat platform ini lebih siap dipakai sehari-hari: area staf dilindungi captcha puzzle yang diverifikasi server, ditambah penguncian login dan rate limiting. File upload divalidasi sebelum sampai ke worker, job yang gagal disimpan alih-alih hilang, dan seluruh stack (web, worker, scheduler, Redis, PostgreSQL) bisa dijalankan dengan satu perintah Podman."
             ],
             "keyFeatures": [
                 {
                     "title": "Alur Kerja Staf Otomatis",
-                    "description": "Pipeline ringkas untuk mengambil torrent, memvalidasi aset, mengatur antrian, dan memproses rilis."
+                    "description": "Staf cukup mengunggah .torrent dan zip aset (subtitle, font, config.json); worker yang mengunduh, meng-encode bila perlu, me-mux, dan merilis tanpa campur tangan lagi."
                 },
                 {
                     "title": "Penanganan Media Terstandar",
@@ -19,17 +20,26 @@
                 },
                 {
                     "title": "Pemrosesan Antrian Paralel",
-                    "description": "Arsitektur berbasis antrian yang andal dan mampu memproses beberapa rilis sekaligus untuk memaksimalkan throughput."
+                    "description": "Antrian Celery terpisah untuk download, mux, dan job latar, dengan batas slot encode supaya job FFmpeg yang berat tidak menghambat pipeline lainnya."
                 },
                 {
                     "title": "Distribusi Rilis Otomatis",
-                    "description": "Upload dan pengiriman rilis tanpa campur tangan manual, terintegrasi langsung dengan API Pixeldrain."
+                    "description": "Upload ke Pixeldrain tanpa campur tangan manual, dengan Google Drive dan storage kompatibel S3 (R2, MinIO, Wasabi) sebagai mirror opsional."
                 },
                 {
-                    "title": "Sinkronisasi & Notifikasi Real-time",
-                    "description": "Feed rilis di dashboard pengguna tersinkron seketika, disertai notifikasi otomatis lewat bot Discord."
+                    "title": "Control Center Real-time",
+                    "description": "Log job, progress encode, dan status task worker tampil langsung di dashboard staf lewat Pusher, ditambah notifikasi Discord dan feed rilis publik yang langsung diperbarui."
+                },
+                {
+                    "title": "Akses & Upload yang Aman",
+                    "description": "Captcha puzzle yang dibuat di server, penguncian login, rate limiting, cookie sesi, dan validasi ketat untuk upload torrent dan zip."
+                },
+                {
+                    "title": "Tangguh & Mudah Di-deploy",
+                    "description": "Job gagal dipindahkan ke folder pemulihan, file hasil mux tetap disimpan kalau upload gagal, data rilis dipartisi dan di-cache di Redis, dan seluruh stack jalan dengan satu skrip Podman."
                 }
-            ]
+            ],
+            "note": "Screenshot diambil dari environment lokal dengan data contoh. Judul seri dan link download hanya fiktif."
         },
         "dip-pdf-generator": {
             "title": "Sistem Generator Dokumen Informasi Produk (DIP)",
@@ -40,7 +50,8 @@
                 "Sebelumnya, staf membuat dan memeriksa dokumen secara manual, sehingga setiap revisi formula, nama produk, atau informasi merek harus diulang di banyak bagian dan file. Pemetaan data relasional terpusat menghilangkan pengecekan silang tersebut: setiap bagian yang bergantung dibuat ulang dari sumber yang sama setelah revisi.",
                 "Versi kedua membangun ulang platform ini sebagai monorepo. Aplikasi web pindah ke Laravel 13 dengan Inertia dan React, dan sisi Python menjadi worker Celery tersendiri. Laravel kini mengirim task Celery langsung ke Redis, menggantikan rantai lama: antrian Laravel, skrip dispatcher Python, lalu antrian Celery. Setiap task dicatat di database (pending, processing, done, atau failed) dan dilaporkan ke pengguna secara real-time lewat channel Pusher privat.",
                 "Dokumen lab yang menjadi bahan DIP (stabtest, uji logam dan mikroba, COA, LPP / LPK, meskos) kini dikelola sebagai modul di dalam platform, masing-masing dengan alur approval sendiri serta notifikasi WhatsApp dan email. Manager juga bisa melakukan approval dari sistem internal lain lewat API atau link single sign-on bertanda tangan, tanpa perlu login ke aplikasi DIP.",
-                "Data dipisah ke dua database PostgreSQL: satu untuk aplikasi (user, role, menu, approval, notifikasi) dan satu untuk data DIP yang rahasia, yang bisa dipasang di server terpisah. PDF jadi dibagikan lewat short link berpassword dan dibuka di viewer yang mengalirkan file dalam bentuk terenkripsi, sehingga tidak bisa diambil download manager dan tidak lagi bergantung pada Google Drive."
+                "Data dipisah ke dua database PostgreSQL: satu untuk aplikasi (user, role, menu, approval, notifikasi) dan satu untuk data DIP yang rahasia, yang bisa dipasang di server terpisah. PDF jadi dibagikan lewat short link berpassword dan dibuka di viewer yang mengalirkan file dalam bentuk terenkripsi, sehingga tidak bisa diambil download manager dan tidak lagi bergantung pada Google Drive.",
+                "Rilis terbaru menambahkan kontrol yang dibutuhkan untuk pemakaian harian di lingkungan yang diatur regulasi: audit log untuk aksi user, perubahan data, login, dan akses PDF publik; verifikasi dua langkah (TOTP) yang bisa diwajibkan per role; pengingat terjadwal untuk nomor notifikasi BPOM (NA) yang akan habis dan untuk approval yang terlalu lama tertahan, dengan eskalasi ke atasan approver; alur approval dengan step paralel; link PDF yang bisa dicabut dan diberi masa berlaku, lengkap dengan riwayat akses; export Excel dan PDF; storage kompatibel S3; serta backup terenkripsi."
             ],
             "keyFeatures": [
                 {
@@ -57,7 +68,7 @@
                 },
                 {
                     "title": "Modul QC dan RNDC dengan Approval",
-                    "description": "Stabtest, uji logam, uji mikroba, COA, LPP / LPK, dan meskos dikelola di dalam aplikasi. Approver dikabari lewat WhatsApp dan email, dan dokumen yang sudah disetujui dikunci."
+                    "description": "Stabtest, uji logam, uji mikroba, COA, LPP / LPK, dan meskos dikelola di dalam aplikasi. Alur approval mendukung step paralel dalam satu level, approver dikabari lewat WhatsApp dan email, dan dokumen yang sudah disetujui dikunci."
                 },
                 {
                     "title": "Penggabungan Dokumen",
@@ -65,15 +76,27 @@
                 },
                 {
                     "title": "Viewer PDF Terenkripsi",
-                    "description": "Short link, password, lalu token sekali pakai yang terikat ke IP dan user agent. PDF dialirkan terenkripsi AES-GCM dan ditampilkan dengan pdf.js, halaman awal dimuat lebih dulu."
+                    "description": "Short link, password, lalu token sekali pakai yang terikat ke IP dan user agent. PDF dialirkan terenkripsi AES-GCM per bagian (range) dan ditampilkan dengan pdf.js: halaman awal langsung tampil, dan hasil pencarian di-highlight tepat di kata yang dicari."
                 },
                 {
                     "title": "Data Terpisah dan Terenkripsi",
-                    "description": "Data aplikasi dan data DIP rahasia disimpan di database terpisah, dan production berjalan dari .env terenkripsi dengan kunci yang disimpan sebagai Podman secret."
+                    "description": "Data aplikasi dan data DIP rahasia disimpan di database terpisah, file bisa di disk lokal atau storage kompatibel S3 (SeaweedFS), production berjalan dari .env terenkripsi, dan backup kedua database serta file juga terenkripsi."
                 },
                 {
                     "title": "Integrasi dan Single Sign-On",
                     "description": "API approval dan link SSO bertanda tangan sekali pakai memungkinkan sistem internal lain melakukan approval atau login tanpa password kedua. Tampilan tersedia dalam bahasa Indonesia dan Inggris."
+                },
+                {
+                    "title": "Pengingat dan Eskalasi",
+                    "description": "Pengingat harian untuk NA yang akan habis (default 90, 30, 7 hari, dikirim sekali per ambang) dan untuk approval yang tertunda, dengan eskalasi ke atasan approver setelah sekian hari."
+                },
+                {
+                    "title": "Berbagi PDF Terkendali",
+                    "description": "Setiap link yang dibagikan menampilkan jumlah dilihat dan riwayat akses (dibuka, password salah, dilihat, ditolak), bisa diberi tanggal kedaluwarsa, dan bisa dicabut seketika."
+                },
+                {
+                    "title": "Audit Log, 2FA, dan Export",
+                    "description": "Setiap aksi, perubahan data, login, dan akses PDF publik dicatat dengan nilai rahasia disamarkan. Verifikasi dua langkah (TOTP) dengan kode pemulihan bisa diwajibkan per role, dan daftar bisa di-export ke Excel atau PDF sesuai filter yang aktif."
                 }
             ],
             "note": "Pemberitahuan Kerahasiaan: Karena NDA dan kepatuhan regulasi (privasi data BPOM), nama organisasi, produk, dan merek, serta kredensial production telah disamarkan. Screenshot diambil dari environment staging dengan data contoh."
