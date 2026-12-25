@@ -1,0 +1,15 @@
+flowchart TB
+    A["DIP staff creates a DIP<br/>(brand, product, formula)"] --> B["Data pulled from master data<br/>and legacy systems"]
+    B --> C["QC / RNDC fill their modules<br/>stability test, metal test, microbe test,<br/>COA, LPP / LPK, meskos"]
+    C --> D{"Module approval<br/>(WhatsApp + email to approvers)"}
+    D -->|"rejected"| C
+    D -->|"approved, document locked"| E["Staff generates DIP parts<br/>per chapter (BAB I to V)"]
+    E --> F["Reorder parts by drag and drop,<br/>attach uploads and customer data"]
+    F --> G["Merge: full DIP, per BAB,<br/>customer version, pre-release"]
+    G --> H{"DIP approval"}
+    H -->|"revision"| E
+    H -->|"approved"| I["Share short link + password"]
+    I --> J["BPOM submission"]
+    I --> K["Customer copy"]
+    E -.->|"formula or brand changes"| L["Dependent parts regenerated<br/>from the same data"]
+    L -.-> G

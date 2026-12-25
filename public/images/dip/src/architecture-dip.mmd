@@ -1,0 +1,44 @@
+flowchart TB
+    Users(["Staff, managers, QC / RNDC"])
+    Ext(["Customer / BPOM reviewer<br/>short link + password"])
+    Other(["Other internal systems<br/>signed SSO link, approval API"])
+
+    Caddy["Caddy<br/>automatic HTTPS"]
+    Users --> Caddy
+    Ext --> Caddy
+    Other --> Caddy
+
+    subgraph App["App container: FrankenPHP"]
+        Web["Laravel 13 + Inertia / React<br/>ID / EN interface"]
+        Horizon["Laravel queue + Horizon<br/>WA and email outbox"]
+    end
+    Caddy --> Web
+
+    Legacy["Legacy systems via API<br/>forms, HRIS, QC, makloon"]
+    Web <--> Legacy
+
+    Redis[("Redis<br/>queues, cache, viewer tokens")]
+    Web -->|"Celery task sent directly<br/>no Python dispatcher"| Redis
+    Horizon --> Redis
+
+    subgraph Worker["Worker container: Python"]
+        Celery["Celery worker + beat<br/>high / low priority queues"]
+        Tools["LibreOffice: docx to PDF<br/>Playwright: page snapshot<br/>pypdf + ReportLab: merge, watermark"]
+        Celery --> Tools
+    end
+    Redis --> Celery
+    Celery -.->|"signed print URL"| Web
+
+    subgraph Data["Data"]
+        DB1[("DB 1: application<br/>users, roles, menus,<br/>approvals, pdf_tasks")]
+        DB2[("DB 2: DIP data, confidential<br/>master data, formulas, DIP parts")]
+        Files[("Private storage<br/>templates, generated PDFs")]
+    end
+    Web --> Data
+    Celery --> Data
+
+    Pusher["Pusher<br/>private / encrypted channels<br/>to staff browsers"]
+    Msg["Wablas WhatsApp + SMTP"]
+    Web --> Pusher
+    Celery --> Pusher
+    Celery --> Msg

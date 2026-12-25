@@ -68,63 +68,67 @@
         },
         {
             "id": "dip-pdf-generator",
-            "title": "Python-based Document Information Generator System",
-            "summary": "An automated document engine designed to streamline BPOM regulatory compliance for cosmetic registration. By replacing manual document creation with centralized relational data mapping and asynchronous background processing, the platform automates the generation of structured Dokumen Informasi Produk (DIP). The system ensures real-time revision synchronization, reduces generation turnaround times to under five minutes, and cuts cloud subscription costs through secure internal document handling.",
+            "title": "Document Information Generator System (DIP)",
+            "summary": "An automated document platform that streamlines BPOM regulatory compliance for cosmetic registration. Built on Laravel and a Python Celery worker, it generates every part of the Dokumen Informasi Produk (DIP) from one centralized data source, routes QC and R&D lab documents through approvals, and delivers finished PDFs through an encrypted, password-protected viewer instead of shared drives.",
             "description": [
                 "The platform automates the generation of standardized PDF documents required for BPOM regulatory compliance and client communication.",
-                "The system was designed to generate Dokumen Informasi Produk (DIP), a structured set of regulatory documents required for cosmetic product registration in Indonesia. Each document package is dynamically generated based on product, brand, and formula data while following BPOM submission standards and document structures.",
-                "Previously, staff manually created and validated documents, making revision handling highly error-prone, especially when updating formulas, product names, or brand information across multiple sections and files. The new system eliminated manual cross-checking by implementing centralized relational data mapping, ensuring all dependent document sections automatically stay synchronized after revisions.",
-                "To improve operational efficiency, the platform also introduced an asynchronous queue-based PDF generation workflow, allowing users to continue other tasks while documents are processed in the background. This significantly reduced document turnaround time to under five minutes per generation cycle.",
-                "Additionally, the system removed the dependency on manual Google Drive uploads by integrating centralized internal document handling, reducing cloud subscription costs and minimizing risks related to external file sharing and data leakage."
+                "The system generates Dokumen Informasi Produk (DIP), a structured set of regulatory documents required for cosmetic product registration in Indonesia. Each package is built from product, brand, and formula data and follows BPOM submission standards, split into chapters (BAB I to V) plus a customer version and a pre-release version.",
+                "Previously, staff created and validated documents by hand, so revisions to formulas, product names, or brand information had to be repeated across many sections and files. Centralized relational data mapping removed that cross-checking: every dependent section is regenerated from the same source after a revision.",
+                "The second version rebuilt the platform as a monorepo. The web application moved to Laravel 13 with Inertia and React, and the Python side became a dedicated Celery worker. Laravel now sends Celery tasks straight to Redis, replacing the old chain of Laravel queue, Python dispatcher script, and Celery queue. Each task is tracked in the database (pending, processing, done or failed) and reported to users in real time through private Pusher channels.",
+                "Lab documents that feed the DIP (stability tests, metal and microbial tests, certificates of analysis, LPP / LPK, meskos) are now managed as modules inside the platform, each with its own approval flow and WhatsApp and email notifications. Managers can also approve from other internal systems through an API or a signed single sign-on link, without logging in to the DIP application.",
+                "Data is split across two PostgreSQL databases: one for the application (users, roles, menus, approvals, notifications) and one for confidential DIP data, which can run on a separate server. Finished PDFs are shared through short links protected by a password and opened in a viewer that streams the file encrypted, which keeps it out of reach of download managers and removes the dependency on Google Drive."
             ],
             "techStack": [
-                "Flask",
-                "PHP (Laravel)",
-                "PostgreSQL",
-                "ReactJS",
+                "PHP (Laravel 13)",
+                "Inertia + React",
+                "Python",
                 "Celery",
                 "Redis",
+                "PostgreSQL",
                 "FrankenPHP",
-                "Pusher"
+                "Playwright",
+                "LibreOffice",
+                "Pusher",
+                "Podman"
             ],
             "keyFeatures": [
                 {
-                    "title": "Dynamic Data Ingestion",
-                    "description": "Web-based interface built with Laravel featuring dynamic forms for structured product and brand data input."
+                    "title": "Unified Data Core",
+                    "description": "One relational source for formulas, raw materials, brands, lab results, and legacy system data, so every document section stays in sync after a revision."
                 },
                 {
-                    "title": "Unified Data Core",
-                    "description": "Centralized engine that unifies data across internal systems, including formulations, raw materials, lab testing, and approval workflows."
+                    "title": "Direct-to-Celery Queue",
+                    "description": "Laravel pushes tasks straight to Redis on high and low priority queues. Each task is tracked in the database with friendly failure messages and notifications to the DIP owner and admins."
                 },
                 {
                     "title": "Compliance-Driven PDF Engine",
-                    "description": "Python-based backend engine designed to programmatically generate BPOM-compliant PDF documents using predefined templates."
+                    "description": "The Python worker fills .docx templates and converts them with LibreOffice, snapshots module print pages with Playwright, then merges and watermarks the result with pypdf."
                 },
                 {
-                    "title": "Asynchronous Queue Architecture",
-                    "description": "Queue-based system that handles batch PDF generation per section (BAB) across multiple brands and product lines simultaneously."
+                    "title": "QC and R&D Modules with Approvals",
+                    "description": "Stability, metal, and microbial tests, COA, LPP / LPK, and meskos are managed in-app. Approvers are notified by WhatsApp and email, and approved documents are locked."
                 },
                 {
-                    "title": "Real-time Event Notifications",
-                    "description": "Native integration with Pusher to provide instant, real-time alerts once background document generation is complete."
+                    "title": "Document Consolidation",
+                    "description": "Parts are reordered by drag and drop and merged into a full DIP, per-chapter files, a customer version, and a pre-release version."
                 },
                 {
-                    "title": "Dynamic Document Consolidation",
-                    "description": "Advanced PDF merging capability that consolidates multiple independent document sections into a single, cohesive file per product."
+                    "title": "Encrypted PDF Viewer",
+                    "description": "Short link, password, then a one-time token bound to IP and user agent. The PDF is streamed AES-GCM encrypted and rendered with pdf.js, loading the first pages first."
                 },
                 {
-                    "title": "Secure-by-Design PDF Viewer",
-                    "description": "Built-in web viewer with restricted printing, downloading, copying, and browser shortcut protections to mitigate unauthorized distribution."
+                    "title": "Split, Encrypted Data",
+                    "description": "Application data and confidential DIP data live in separate databases, and production runs from an encrypted .env with the key kept as a Podman secret."
                 },
                 {
-                    "title": "Dual-Target Compliance Delivery",
-                    "description": "Versatile distribution engine supporting both formal BPOM regulatory submissions and branded, client-facing documentation."
+                    "title": "Integrations and Single Sign-On",
+                    "description": "An approval API and signed, one-time SSO links let other internal systems approve or log users in without a second password. The interface is available in Indonesian and English."
                 }
             ],
-            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/architecture-dip.drawio.png",
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/architecture-dip.svg",
             "workflow": {
-                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/workflow-business-dip.drawio.png",
-                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/workflow-sistem-dip.drawio.png"
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/workflow-business-dip.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/workflow-sistem-dip.svg"
             },
             "note": "Confidentiality Notice: Due to NDA and regulatory compliance (BPOM data privacy), specific organization, product, and brand names, also production credentials have been redacted. Screenshots demonstrate the staging environment with mocked data.",
             "screenshots": [

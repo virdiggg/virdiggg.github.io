@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Portfolio Virdi Gunawan",
   description: "Applications crafted by me for my own portfolio",
+  metadataBase: new URL("https://vercel-portfolio-iota-sage.vercel.app"),
 };
 
 export default function RootLayout({

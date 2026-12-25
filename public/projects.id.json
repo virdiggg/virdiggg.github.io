@@ -1,0 +1,417 @@
+{
+    "projects": {
+        "mantan-wibu": {
+            "title": "Pipeline Otomatis Pemrosesan & Distribusi Media Video",
+            "summary": "Pipeline otomasi media berbasis event untuk memodernisasi alur kerja fansub. Seluruh pengiriman teknis, mulai dari encoding, muxing, sampai distribusi, berjalan otomatis sehingga tidak ada lagi hambatan manual dan beban operasional berkurang. Tim lokalisasi bisa fokus penuh pada pekerjaan kreatif oleh manusia seperti penerjemahan dan typesetting.",
+            "description": [
+                "Proyek ini adalah pipeline otomasi media berbasis event yang lahir dari tantangan pribadi untuk memodernisasi \"Era Emas\" fansub (2010–2015). Dulu, lokalisasi media terhambat oleh pembagian kerja yang kaku antara peran kreatif (translator, timer, typesetter) dan peran teknis (encoder, uploader).",
+                "Alih-alih mengganti translator manusia dengan AI, sistem ini menjaga kualitas lokalisasi oleh manusia di seluruh alur kerja fansub. Meskipun AI bisa membantu menerjemahkan subtitle, proses lokalisasi sengaja tetap diawasi manusia agar makna konteks, nuansa budaya, dan maksud kreatif dari media aslinya tetap terjaga.",
+                "Platform ini justru berfokus mengotomasi seluruh pipeline pengiriman teknis, termasuk encoding, muxing, verifikasi, dan distribusi rilis. Dengan mengganti operasi teknis yang biasanya manual menjadi alur kerja terprogram, beban operasional untuk satu rilis berkurang drastis, sehingga staf bisa fokus sepenuhnya pada pekerjaan kreatif seperti penerjemahan, timing, dan typesetting."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Alur Kerja Staf Otomatis",
+                    "description": "Pipeline ringkas untuk mengambil torrent, memvalidasi aset, mengatur antrian, dan memproses rilis."
+                },
+                {
+                    "title": "Penanganan Media Terstandar",
+                    "description": "Pengelolaan track subtitle, font tertanam, chapter, dan tag integritas CRC32 secara terprogram, mengikuti standar fansub profesional."
+                },
+                {
+                    "title": "Pemrosesan Antrian Paralel",
+                    "description": "Arsitektur berbasis antrian yang andal dan mampu memproses beberapa rilis sekaligus untuk memaksimalkan throughput."
+                },
+                {
+                    "title": "Distribusi Rilis Otomatis",
+                    "description": "Upload dan pengiriman rilis tanpa campur tangan manual, terintegrasi langsung dengan API Pixeldrain."
+                },
+                {
+                    "title": "Sinkronisasi & Notifikasi Real-time",
+                    "description": "Feed rilis di dashboard pengguna tersinkron seketika, disertai notifikasi otomatis lewat bot Discord."
+                }
+            ]
+        },
+        "dip-pdf-generator": {
+            "title": "Sistem Generator Dokumen Informasi Produk (DIP)",
+            "summary": "Platform dokumen otomatis untuk mempermudah kepatuhan regulasi BPOM dalam registrasi kosmetik. Dibangun dengan Laravel dan worker Celery berbasis Python, platform ini membuat seluruh bagian Dokumen Informasi Produk (DIP) dari satu sumber data terpusat, mengalirkan dokumen lab QC dan RNDC melalui proses approval, dan mengirim PDF jadi lewat viewer terenkripsi berpassword, bukan lewat shared drive.",
+            "description": [
+                "Platform ini mengotomasi pembuatan dokumen PDF terstandar yang dibutuhkan untuk kepatuhan regulasi BPOM dan komunikasi dengan klien.",
+                "Sistem ini membuat Dokumen Informasi Produk (DIP), yaitu kumpulan dokumen regulasi terstruktur yang wajib untuk registrasi produk kosmetik di Indonesia. Setiap paket disusun dari data produk, merek, dan formula sesuai standar pengajuan BPOM, dibagi per bab (BAB I sampai V), ditambah versi customer dan versi pre-release.",
+                "Sebelumnya, staf membuat dan memeriksa dokumen secara manual, sehingga setiap revisi formula, nama produk, atau informasi merek harus diulang di banyak bagian dan file. Pemetaan data relasional terpusat menghilangkan pengecekan silang tersebut: setiap bagian yang bergantung dibuat ulang dari sumber yang sama setelah revisi.",
+                "Versi kedua membangun ulang platform ini sebagai monorepo. Aplikasi web pindah ke Laravel 13 dengan Inertia dan React, dan sisi Python menjadi worker Celery tersendiri. Laravel kini mengirim task Celery langsung ke Redis, menggantikan rantai lama: antrian Laravel, skrip dispatcher Python, lalu antrian Celery. Setiap task dicatat di database (pending, processing, done, atau failed) dan dilaporkan ke pengguna secara real-time lewat channel Pusher privat.",
+                "Dokumen lab yang menjadi bahan DIP (stabtest, uji logam dan mikroba, COA, LPP / LPK, meskos) kini dikelola sebagai modul di dalam platform, masing-masing dengan alur approval sendiri serta notifikasi WhatsApp dan email. Manager juga bisa melakukan approval dari sistem internal lain lewat API atau link single sign-on bertanda tangan, tanpa perlu login ke aplikasi DIP.",
+                "Data dipisah ke dua database PostgreSQL: satu untuk aplikasi (user, role, menu, approval, notifikasi) dan satu untuk data DIP yang rahasia, yang bisa dipasang di server terpisah. PDF jadi dibagikan lewat short link berpassword dan dibuka di viewer yang mengalirkan file dalam bentuk terenkripsi, sehingga tidak bisa diambil download manager dan tidak lagi bergantung pada Google Drive."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Inti Data Terpadu",
+                    "description": "Satu sumber relasional untuk formula, bahan baku, merek, hasil lab, dan data sistem lama, sehingga semua bagian dokumen tetap sinkron setelah revisi."
+                },
+                {
+                    "title": "Antrian Langsung ke Celery",
+                    "description": "Laravel mengirim task langsung ke Redis di antrian prioritas tinggi dan rendah. Setiap task dicatat di database, dengan pesan gagal yang mudah dipahami dan notifikasi ke pembuat DIP serta Admin."
+                },
+                {
+                    "title": "Mesin PDF Sesuai Regulasi",
+                    "description": "Worker Python mengisi template .docx dan mengonversinya dengan LibreOffice, mengambil snapshot halaman cetak modul dengan Playwright, lalu menggabungkan dan memberi watermark dengan pypdf."
+                },
+                {
+                    "title": "Modul QC dan RNDC dengan Approval",
+                    "description": "Stabtest, uji logam, uji mikroba, COA, LPP / LPK, dan meskos dikelola di dalam aplikasi. Approver dikabari lewat WhatsApp dan email, dan dokumen yang sudah disetujui dikunci."
+                },
+                {
+                    "title": "Penggabungan Dokumen",
+                    "description": "Urutan bagian diatur dengan drag and drop, lalu digabung menjadi DIP lengkap, file per bab, versi customer, dan versi pre-release."
+                },
+                {
+                    "title": "Viewer PDF Terenkripsi",
+                    "description": "Short link, password, lalu token sekali pakai yang terikat ke IP dan user agent. PDF dialirkan terenkripsi AES-GCM dan ditampilkan dengan pdf.js, halaman awal dimuat lebih dulu."
+                },
+                {
+                    "title": "Data Terpisah dan Terenkripsi",
+                    "description": "Data aplikasi dan data DIP rahasia disimpan di database terpisah, dan production berjalan dari .env terenkripsi dengan kunci yang disimpan sebagai Podman secret."
+                },
+                {
+                    "title": "Integrasi dan Single Sign-On",
+                    "description": "API approval dan link SSO bertanda tangan sekali pakai memungkinkan sistem internal lain melakukan approval atau login tanpa password kedua. Tampilan tersedia dalam bahasa Indonesia dan Inggris."
+                }
+            ],
+            "note": "Pemberitahuan Kerahasiaan: Karena NDA dan kepatuhan regulasi (privasi data BPOM), nama organisasi, produk, dan merek, serta kredensial production telah disamarkan. Screenshot diambil dari environment staging dengan data contoh."
+        },
+        "internal-monitoring-dashboard": {
+            "title": "Pelacak Log & Performa",
+            "summary": "Dashboard observability ringan dan self-hosted untuk memusatkan monitoring sistem internal tanpa beban platform eksternal seperti Grafana atau ELK Stack. Sistem ini menyatukan telemetri yang tersebar, termasuk kesehatan server, performa API, exception aplikasi, aktivitas database, dan konektivitas jaringan kantor, ke dalam satu tampilan. Dengan status real-time dan analisis tren visual, platform ini meningkatkan visibilitas keandalan sistem serta mempercepat troubleshooting dan pengelolaan performa operasional.",
+            "description": [
+                "Platform ini dibuat untuk menyederhanakan monitoring internal dengan menyatukan informasi sistem yang sebelumnya tersebar, termasuk kesehatan server, performa API, error aplikasi, aktivitas database, dan konektivitas jaringan lokal, ke dalam satu tampilan ringan tanpa bergantung pada platform observability eksternal seperti Grafana atau ELK Stack.",
+                "Dashboard ini meningkatkan visibilitas terhadap keandalan sistem dan masalah operasional melalui monitoring terpusat, pelacakan status real-time, dan ringkasan visual untuk troubleshooting serta analisis performa."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Audit Log Terpadu",
+                    "description": "Monitoring terpusat untuk error web server Apache, exception di level aplikasi, dan log akses database."
+                },
+                {
+                    "title": "Telemetri API & Upload",
+                    "description": "Pelacakan real-time untuk latensi respons API, proses upload file yang sedang berjalan, dan sebaran kode status HTTP."
+                },
+                {
+                    "title": "Pemantauan Kesehatan Infrastruktur",
+                    "description": "Monitoring resource yang ringan untuk beban CPU, pemakaian memori, sisa ruang disk, dan uptime server."
+                },
+                {
+                    "title": "Monitoring Batas Jaringan",
+                    "description": "Pelacakan konektivitas lokal untuk jaringan WiFi kantor dan status ketersediaan gateway internal."
+                },
+                {
+                    "title": "Analitik Anomali & Tren",
+                    "description": "Ringkasan diagnostik visual dan alat filter untuk menemukan tren error harian, endpoint yang lambat, dan anomali operasional."
+                },
+                {
+                    "title": "Mesin Pengumpulan Hibrida",
+                    "description": "Pengambilan log di latar belakang dan pemrosesan stream otomatis menggunakan shell script yang terintegrasi dengan CodeIgniter 3."
+                }
+            ],
+            "note": "Pemberitahuan Kerahasiaan: Proyek ini bersifat internal dan rahasia. Hanya screenshot tampilan (dengan data contoh) yang tersedia untuk keperluan presentasi."
+        },
+        "file-sync": {
+            "title": "Sistem Berbagi File Lokal",
+            "summary": "Aplikasi desktop offline-first untuk berbagi dan mencadangkan file secara aman dan murah di jaringan lokal, tanpa internet atau infrastruktur cloud. Dirancang khusus untuk tim formulasi R&D, sistem ini menyinkronkan workstation sepenuhnya di dalam jaringan lokal yang terisolasi. Sebagai alternatif yang pas dan bebas perawatan dibanding suite cloud self-hosted yang rumit, aplikasi ini mengutamakan privasi data, transfer lokal yang cepat, dan kemudahan operasional.",
+            "description": [
+                "FileSync adalah aplikasi desktop ringan untuk berbagi dan mencadangkan file secara aman di jaringan lokal tanpa koneksi internet atau infrastruktur cloud pihak ketiga. Sistem ini dibuat untuk operasional internal, terutama membantu tim R&D (formulasi) mencadangkan dan menyinkronkan file antar komputer kantor.",
+                "Meskipun platform cloud self-hosted sudah ada, proyek ini sengaja dibuat sebagai solusi offline-first tersendiri untuk memenuhi kebutuhan perusahaan akan sistem sinkronisasi file yang sepenuhnya lokal, murah, mudah dipakai, dan bisa berjalan sepenuhnya di jaringan internal."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Upload Khusus LAN",
+                    "description": "Upload file dan sinkronisasi aset yang cepat dan aman ke server penyimpanan terpusat melalui jaringan lokal."
+                },
+                {
+                    "title": "Ruang Kerja Terisolasi per User",
+                    "description": "Struktur direktori backend yang mengatur dan memisahkan file ke dalam ruang kerja khusus untuk tiap user."
+                },
+                {
+                    "title": "Arsitektur Desktop Native",
+                    "description": "Aplikasi desktop lintas platform yang ringan, dibangun dengan Node.js dan Electron tanpa framework tambahan agar tetap efisien."
+                }
+            ]
+        },
+        "invoice-generator": {
+            "title": "Pembuat Invoice di Browser dengan API PDF",
+            "summary": "Pembuat invoice gratis yang mengutamakan privasi: invoice dibuat sepenuhnya di browser dan tidak pernah diupload atau disimpan di server. Satu mesin layout yang sama menghasilkan pratinjau langsung, unduhan PDF/PNG/JPEG, dan API HTTP dengan rate limit, sehingga semua hasilnya identik. Tersedia dalam dua bahasa (Inggris dan Indonesia) dan siap dijalankan di container.",
+            "description": [
+                "Invoice Generator adalah alat web gratis untuk membuat invoice tanpa akun. Semua data invoice tetap di browser: tidak ada yang diupload atau disimpan di server. Hanya nama pengirim, logo, dan watermark yang diingat di localStorage agar pemakaian berikutnya lebih cepat, sedangkan data klien dan item akan kosong lagi saat halaman dimuat ulang.",
+                "Layout invoice ditulis sekali terhadap antarmuka gambar kecil dengan dua backend: jsPDF untuk output PDF (di browser dan server) dan HTML canvas untuk pratinjau langsung serta ekspor PNG/JPEG. Karena keduanya memakai kode layout yang sama, pratinjau di layar, file unduhan, dan hasil API selalu sama.",
+                "Untuk integrasi dengan aplikasi lain, proyek ini menyediakan API HTTP kecil (POST /api/v1/invoices) yang membuat PDF dan mengembalikan URL unduhan berbatas waktu, dilindungi rate limit per IP dengan deteksi IP klien yang memperhitungkan proxy.",
+                "Situs dan invoice cetak sama-sama tersedia dalam bahasa Inggris dan Indonesia. Bahasa situs dideteksi dari header Accept-Language browser, dan bahasa invoice bisa dipilih terpisah. Konfigurasi dipusatkan dan divalidasi di satu lapisan config, dan aplikasi dikemas sebagai image container ringan non-root memakai output standalone Next.js."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Privasi di Sisi Klien",
+                    "description": "Invoice disusun dan dirender sepenuhnya di browser; tidak ada data invoice yang diupload atau disimpan di server."
+                },
+                {
+                    "title": "Satu Sumber Layout",
+                    "description": "Satu definisi layout menggerakkan backend jsPDF dan canvas, menjamin pratinjau, unduhan, dan hasil API identik sampai ke piksel."
+                },
+                {
+                    "title": "Ekspor Multi-Format",
+                    "description": "Unduh invoice sebagai PDF, PNG, atau JPEG langsung dari pratinjau."
+                },
+                {
+                    "title": "API Pembuat PDF",
+                    "description": "Endpoint REST yang membuat PDF invoice untuk aplikasi lain dan mengembalikan link unduhan berbatas waktu, dengan rate limit per IP."
+                },
+                {
+                    "title": "Tampilan & Invoice Dwibahasa",
+                    "description": "Tampilan bahasa Inggris dan Indonesia dengan deteksi bahasa otomatis, plus bahasa invoice yang bisa dipilih terpisah."
+                },
+                {
+                    "title": "Siap Container",
+                    "description": "Image standalone Next.js yang ramping (~200 MB), berjalan sebagai user non-root dengan healthcheck bawaan dan environment yang bisa diatur saat runtime."
+                }
+            ]
+        },
+        "nivira-tandatangan": {
+            "title": "Pembuat Tanda Tangan di Browser",
+            "summary": "Gambar tanda tangan di browser lalu unduh sebagai PNG transparan atau PDF. Tidak ada yang diupload atau disimpan, dan halamannya memblokir semua request keluar.",
+            "description": [
+                "Tandatangan adalah aplikasi web statis untuk menggambar tanda tangan dengan mouse, jari, atau stylus, lalu mengekspornya sebagai PNG atau PDF yang siap ditempel ke dokumen.",
+                "Halaman ini dikirim dengan Content Security Policy connect-src 'none', sehingga skripnya memang tidak bisa mengirim tanda tangan ke mana pun. Ganti bahasa tidak menghapus tanda tangan yang sedang dibuat karena pilihan bahasa disimpan di URL, bukan di storage.",
+                "Bagian dari kumpulan alat browser nivira.space yang gratis dan mengutamakan privasi: tanpa akun, tanpa backend, dan dengan Content Security Policy ketat yang menjaga file tetap di perangkat pengguna. Setiap alat tersedia dalam dua bahasa (Inggris dan Indonesia) dan di-prerender lengkap dengan metadata SEO, link hreflang, robots.txt, dan sitemap.xml."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Gambar & Ekspor",
+                    "description": "Gambar dengan mouse, sentuhan, atau stylus, lalu unduh sebagai PNG atau PDF."
+                },
+                {
+                    "title": "Tanpa Akses Jaringan",
+                    "description": "CSP connect-src 'none' menjamin tanda tangan tidak pernah keluar dari browser."
+                },
+                {
+                    "title": "Routing Dwibahasa",
+                    "description": "Bahasa dari browser, /id, atau ?lang=en, bisa diganti tanpa kehilangan pekerjaan."
+                },
+                {
+                    "title": "SEO Prerender",
+                    "description": "HTML lengkap per rute dengan Open Graph, structured data, dan sitemap."
+                }
+            ]
+        },
+        "nivira-tandai": {
+            "title": "Alat Watermark & Sensor untuk Foto dan PDF",
+            "summary": "Tambahkan watermark, coretan, atau kotak hitam sensor ke file JPG, PNG, WebP, dan PDF, sepenuhnya di browser.",
+            "description": [
+                "Tandai memungkinkan pengguna memberi watermark atau menutup bagian sensitif di KTP, rekening koran, dan dokumen lain sebelum dibagikan, tanpa mengupload apa pun.",
+                "Halaman PDF dirender dengan pdf.js lalu diekspor ulang sebagai gambar 150 dpi sehingga watermark dan sensor tidak bisa dihapus. Foto besar dibatasi 16 megapiksel agar tetap dalam batas canvas iOS, dan hasil yang banyak dikemas dalam satu ZIP.",
+                "Bagian dari kumpulan alat browser nivira.space yang gratis dan mengutamakan privasi: tanpa akun, tanpa backend, dan dengan Content Security Policy ketat yang menjaga file tetap di perangkat pengguna. Setiap alat tersedia dalam dua bahasa (Inggris dan Indonesia) dan di-prerender lengkap dengan metadata SEO, link hreflang, robots.txt, dan sitemap.xml."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Watermark, Coret & Sensor",
+                    "description": "Watermark teks, garis coretan, dan kotak hitam pekat di gambar dan PDF."
+                },
+                {
+                    "title": "Hasil Tidak Bisa Dihapus",
+                    "description": "Halaman PDF diratakan menjadi gambar sehingga sensor tidak bisa diangkat."
+                },
+                {
+                    "title": "Canvas Aman untuk HP",
+                    "description": "Pengecilan otomatis menjaga proses tetap dalam batas canvas iPhone."
+                },
+                {
+                    "title": "Unduh Massal dalam ZIP",
+                    "description": "Proses beberapa file sekaligus dan unduh bersamaan."
+                }
+            ]
+        },
+        "nivira-kecilin": {
+            "title": "Kompres Foto di Browser",
+            "summary": "Perkecil foto sampai ukuran maksimal dalam KB, lebar, atau tinggi, cocok untuk formulir upload dengan batas ketat. Semua proses berjalan di browser.",
+            "description": [
+                "Kecilin mengompres gambar sampai mencapai target ukuran atau dimensi, dibuat untuk formulir pemerintah dan lamaran kerja yang menolak file di atas batas KB tertentu.",
+                "1 KB dihitung sebagai 1.000 byte agar hasilnya juga lolos di situs yang menghitung 1.024. Output WebP hanya ditawarkan jika browser bisa meng-encode-nya, dan hasil banyak file diunduh sebagai ZIP.",
+                "Bagian dari kumpulan alat browser nivira.space yang gratis dan mengutamakan privasi: tanpa akun, tanpa backend, dan dengan Content Security Policy ketat yang menjaga file tetap di perangkat pengguna. Setiap alat tersedia dalam dua bahasa (Inggris dan Indonesia) dan di-prerender lengkap dengan metadata SEO, link hreflang, robots.txt, dan sitemap.xml."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Target Ukuran atau Dimensi",
+                    "description": "Kompres sampai batas maksimal KB, lebar, atau tinggi."
+                },
+                {
+                    "title": "Aman untuk Formulir",
+                    "description": "Hitungan KB yang konservatif agar file lolos pengecekan 1.000 maupun 1.024 byte."
+                },
+                {
+                    "title": "JPG, PNG & WebP",
+                    "description": "Format output dipilih sesuai kemampuan browser."
+                },
+                {
+                    "title": "ZIP Massal",
+                    "description": "Kompres banyak foto sekaligus dan unduh bersamaan."
+                }
+            ]
+        },
+        "nivira-slipgaji": {
+            "title": "Pembuat Slip Gaji PDF Massal",
+            "summary": "Buat slip gaji PDF untuk banyak karyawan sekaligus, sepenuhnya di browser. Hanya nama dan logo perusahaan yang diingat secara lokal.",
+            "description": [
+                "Slipgaji membantu usaha kecil membuat slip gaji profesional secara massal tanpa software payroll. Data karyawan dan gaji tidak pernah keluar dari browser.",
+                "Slip di layar dan hasil jsPDF memakai layout yang sama, dan PDF yang dihasilkan bisa diunduh sekaligus sebagai ZIP. Pajak dan potongan diisi manual agar alat ini tetap fleksibel untuk kebijakan perusahaan mana pun.",
+                "Bagian dari kumpulan alat browser nivira.space yang gratis dan mengutamakan privasi: tanpa akun, tanpa backend, dan dengan Content Security Policy ketat yang menjaga file tetap di perangkat pengguna. Setiap alat tersedia dalam dua bahasa (Inggris dan Indonesia) dan di-prerender lengkap dengan metadata SEO, link hreflang, robots.txt, dan sitemap.xml."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Pembuatan Massal",
+                    "description": "Buat slip gaji untuk banyak karyawan dalam sekali proses."
+                },
+                {
+                    "title": "Ekspor PDF",
+                    "description": "Slip gaji PDF yang rapi dan siap cetak dengan logo perusahaan."
+                },
+                {
+                    "title": "Data Hanya di Perangkat",
+                    "description": "Hanya nama dan logo perusahaan yang disimpan di localStorage."
+                },
+                {
+                    "title": "Unduh ZIP",
+                    "description": "Unduh semua slip gaji dalam satu arsip."
+                }
+            ]
+        },
+        "nivira-timbangin": {
+            "title": "Kalkulator Berat Volumetrik untuk Pengiriman",
+            "summary": "Bandingkan berat aktual dan berat volumetrik, hitung berat yang ditagih di berbagai kurir Indonesia, dan simpan simulasi di browser.",
+            "description": [
+                "Timbangin membantu penjual online memperkirakan ongkos kirim dengan menghitung berat volumetrik memakai pembagi, aturan pembulatan, dan berat minimum milik masing-masing kurir.",
+                "Aturan kurir disimpan di satu file data lengkap dengan sumber dan tanggal terakhir dicek (Desember 2026). Simulasi yang disimpan hanya ada di browser.",
+                "Bagian dari kumpulan alat browser nivira.space yang gratis dan mengutamakan privasi: tanpa akun, tanpa backend, dan dengan Content Security Policy ketat yang menjaga file tetap di perangkat pengguna. Setiap alat tersedia dalam dua bahasa (Inggris dan Indonesia) dan di-prerender lengkap dengan metadata SEO, link hreflang, robots.txt, dan sitemap.xml."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Berat yang Ditagih",
+                    "description": "Membandingkan berat aktual dan volumetrik lalu memilih nilai yang ditagihkan."
+                },
+                {
+                    "title": "Preset Kurir",
+                    "description": "Pembagi, pembulatan, dan berat minimum untuk kurir-kurir besar di Indonesia."
+                },
+                {
+                    "title": "Simulasi Tersimpan",
+                    "description": "Simpan dan buka lagi perhitungan di localStorage."
+                },
+                {
+                    "title": "Aturan Bersumber",
+                    "description": "Setiap aturan kurir dicatat beserta sumber dan tanggal pengecekannya."
+                }
+            ]
+        },
+        "nivira-kedaluwarsa": {
+            "title": "Kalkulator Tanggal Kedaluwarsa & Kode Batch",
+            "summary": "Hitung tanggal kedaluwarsa atau produksi, buat kode batch dari pola, simulasikan masa simpan, dan cetak label, semuanya di browser.",
+            "description": [
+                "Kedaluwarsa dibuat untuk produsen kecil serta produsen makanan atau kosmetik yang butuh tanggal kedaluwarsa dan kode batch yang konsisten di kemasannya.",
+                "Kode batch dibuat dari pola yang bisa diatur (tahun, bulan dalam angka atau huruf, hari ke-n dalam tahun, minggu, kode lini, nomor urut), dan label cetak dibuat sebagai PDF dengan jsPDF.",
+                "Bagian dari kumpulan alat browser nivira.space yang gratis dan mengutamakan privasi: tanpa akun, tanpa backend, dan dengan Content Security Policy ketat yang menjaga file tetap di perangkat pengguna. Setiap alat tersedia dalam dua bahasa (Inggris dan Indonesia) dan di-prerender lengkap dengan metadata SEO, link hreflang, robots.txt, dan sitemap.xml."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Kalkulator Tanggal",
+                    "description": "Hitung tanggal kedaluwarsa dari tanggal produksi, atau sebaliknya."
+                },
+                {
+                    "title": "Pola Kode Batch",
+                    "description": "Token seperti {YYYY}, {M}, {DDD}, {WW}, {LINE}, dan {SEQ5}."
+                },
+                {
+                    "title": "Simulasi Masa Simpan",
+                    "description": "Lihat sisa masa simpan seiring waktu."
+                },
+                {
+                    "title": "Label Siap Cetak",
+                    "description": "Buat lembar label sebagai PDF."
+                }
+            ]
+        },
+        "nivira-samarin": {
+            "title": "Penyamar Data di Browser",
+            "summary": "Samarkan data pribadi di file CSV, TXT, TSV, XLSX, dan Parquet (termasuk .gz) dengan aturan dari config JSON, sepenuhnya di browser.",
+            "description": [
+                "Samarin adalah versi browser dari CLI Masking DuckDB: tim bisa berbagi data uji yang realistis tanpa membuka data pribadi pelanggan, dan tanpa perlu menginstal apa pun.",
+                "Aturan ditentukan per file dan per kolom dalam JSON, dengan jenis penyamaran seperti nama palsu, email, nomor HP, NIK, UUID, angka dengan panjang sama, nilai dari regex, nomor urut, dan samaran sebagian. Kolom yang ditautkan tetap mendapat samaran yang sama di semua file sehingga join tetap cocok.",
+                "Bagian dari kumpulan alat browser nivira.space yang gratis dan mengutamakan privasi: tanpa akun, tanpa backend, dan dengan Content Security Policy ketat yang menjaga file tetap di perangkat pengguna. Setiap alat tersedia dalam dua bahasa (Inggris dan Indonesia) dan di-prerender lengkap dengan metadata SEO, link hreflang, robots.txt, dan sitemap.xml."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Input Multi-format",
+                    "description": "CSV, TXT, TSV, XLSX, dan Parquet, dengan dukungan gzip."
+                },
+                {
+                    "title": "Penyamaran Berbasis Config",
+                    "description": "Aturan per kolom dalam JSON: nama, email, nomor HP, NIK, regex, nomor urut, samaran sebagian, dan lainnya."
+                },
+                {
+                    "title": "Tautan Konsisten",
+                    "description": "link_by dan link_group menjaga samaran tetap sama di file-file yang berhubungan."
+                },
+                {
+                    "title": "Output Sesuai Skema",
+                    "description": "Menulis kembali kolom bertipe ke Excel atau Parquet."
+                }
+            ]
+        },
+        "nivira-rapiin": {
+            "title": "Pembersih Data di Browser",
+            "summary": "Hapus duplikat, rapikan spasi, seragamkan tanggal, dan validasi kolom di file CSV, TXT, TSV, XLSX, dan Parquet, semuanya di browser.",
+            "description": [
+                "Rapiin membersihkan spreadsheet dan hasil ekspor yang berantakan tanpa mengupload-nya: memangkas spasi, menyeragamkan nilai N/A, membuang baris kosong, menghapus duplikat, menyamakan format tanggal, dan memvalidasi kolom.",
+                "Aturan pembersihan bisa disimpan dan dimuat ulang sebagai JSON, dan dijalankan dengan urutan tetap yang bisa diprediksi. Validasi kolom mendukung angka, bilangan bulat, tanggal, email, nomor HP, NIK, dan pola kustom, dengan pengecekan wajib isi dan unik.",
+                "Bagian dari kumpulan alat browser nivira.space yang gratis dan mengutamakan privasi: tanpa akun, tanpa backend, dan dengan Content Security Policy ketat yang menjaga file tetap di perangkat pengguna. Setiap alat tersedia dalam dua bahasa (Inggris dan Indonesia) dan di-prerender lengkap dengan metadata SEO, link hreflang, robots.txt, dan sitemap.xml."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Hapus Duplikat",
+                    "description": "Hapus baris duplikat berdasarkan semua kolom atau kolom tertentu, simpan yang pertama atau terakhir."
+                },
+                {
+                    "title": "Penyeragaman Tanggal",
+                    "description": "Baca tanggal dmy/mdy/otomatis lalu ubah ke satu format output."
+                },
+                {
+                    "title": "Validasi Kolom",
+                    "description": "Cek tipe, wajib isi, unik, dan pola, dengan opsi membuang baris yang tidak valid."
+                },
+                {
+                    "title": "Aturan JSON yang Bisa Dipakai Ulang",
+                    "description": "Simpan aturan pembersihan dan muat bersama file-nya."
+                }
+            ]
+        }
+    },
+    "openSource": {
+        "ci-3-mod": {
+            "summary": "Distribusi CodeIgniter 3 yang dikustomisasi dan dimodernisasi, dengan penyesuaian kompatibilitas PHP 8.5, integrasi Composer, dukungan migration, utilitas logging yang lebih baik, query profiling, driver PostgreSQL baru yang semi-async, integrasi Pusher dan Redis, templating ala Blade, serta tooling untuk developer yang terinspirasi framework PHP modern."
+        },
+        "header-ci3": {
+            "summary": "Utilitas security header untuk CodeIgniter 3 yang terinspirasi Helmet.js, memudahkan penerapan CSP, HSTS, perlindungan clickjacking, COOP/COEP, dan kebijakan keamanan browser modern lainnya di aplikasi PHP lama."
+        },
+        "masking-duckdb": {
+            "summary": "CLI penyamaran data berbasis config untuk file CSV, TXT, Parquet, dan Excel, dibangun di atas DuckDB dan Polars. Menyamarkan kolom sensitif secara deterministik (UUID, angka dengan panjang sama, nilai dari regex, atau template) sehingga join antar file yang disamarkan tetap cocok, dengan cache samaran persisten agar hasil sama di setiap run, pemrosesan file paralel, serta input dan output terkompresi zstd/gzip."
+        },
+        "activemq-wrapper": {
+            "summary": "Antrian, scheduler, dan beat di atas Apache ActiveMQ, bisa dipakai dari bahasa apa pun lewat HTTP atau CLI tanpa dependensi. Disimpan di satu file SQLite alih-alih server database, dengan isolasi token per environment (local, UAT, PRD), pengiriman at-least-once dengan retry eksponensial dan dead-letter queue, buffer saat broker mati, job beat ala cron, dashboard monitoring dwibahasa, serta client siap pakai untuk PHP dan Node, dan bisa di-deploy dengan systemd atau Podman."
+        },
+        "zst-converter": {
+            "summary": "CLI Python ringan yang mengompres file ke Zstandard secara langsung dan mengalirkan hasilnya ke stdout, sehingga pipeline bisa berjalan tanpa menulis ke disk, misalnya mengirim backup lewat SSH atau upload langsung ke S3. Mendukung level kompresi 1–22, kompresi multi-thread, dan menghasilkan frame zstd standar lengkap dengan ukuran konten dan checksum."
+        },
+        "crc32-py": {
+            "summary": "Utilitas Python ringan untuk remux MKV, penataan ulang track subtitle dan audio, pembersihan attachment, dan pengemasan media dengan standar CRC32."
+        },
+        "merge-files": {
+            "summary": "Utilitas PHP untuk menggabungkan dokumen di production, menyatukan berbagai format file, termasuk DOC, DOCX, XLS, XLSX, gambar, dan PDF, menjadi satu PDF. Dilengkapi normalisasi PDF otomatis berbasis Ghostscript agar kompatibel dengan library PDF PHP lama seperti FPDF, FPDI, dan mPDF saat menangani versi PDF yang lebih baru."
+        },
+        "pyinstaller-generator": {
+            "summary": "Skrip utilitas yang mengotomasi pembuatan perintah PyInstaller yang rumit, termasuk hidden import, aset tertanam, penanganan dependensi, dan argumen packaging tambahan untuk build executable Python."
+        }
+    }
+}

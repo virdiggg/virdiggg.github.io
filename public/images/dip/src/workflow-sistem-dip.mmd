@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor U as Staff
+    participant W as Laravel
+    participant DB as DB 1 / DB 2
+    participant R as Redis
+    participant C as Celery worker
+    participant P as Pusher
+    actor V as Customer / BPOM
+
+    U->>W: Generate component / merge DIP
+    W->>DB: Insert pdf_tasks (pending)
+    W->>R: Push Celery task (high or low priority)
+    W-->>U: Accepted, keep working
+    R->>C: Consume task
+    C->>DB: Status processing, read DIP data
+    alt Template component
+        C->>C: Fill .docx placeholders, LibreOffice to PDF
+    else Module page
+        C->>W: Signed print URL
+        C->>C: Playwright snapshot to PDF
+    end
+    C->>C: Merge with uploads, add watermark
+    C->>DB: Save file path, status done / failed
+    C->>P: Event (pdf_task, merge_pdf) on private channel
+    P-->>U: Real-time update + notification
+
+    V->>W: Short link, choose document, password
+    W->>R: One-time token bound to IP + user agent
+    V->>W: Open viewer
+    W-->>V: AES-GCM encrypted stream, rendered by pdf.js

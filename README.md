@@ -85,40 +85,42 @@ By automating the entire technical delivery pipeline — including encoding, mux
 
 ---
 
-## Python-based Document Information Generator System
+## Document Information Generator System (DIP)
 
 ### Overview
 
-An automated document engine designed to streamline BPOM regulatory compliance for cosmetic registration.
+An automated document platform designed to streamline BPOM regulatory compliance for cosmetic registration.
 
-The system dynamically generates structured Dokumen Informasi Produk (DIP) using centralized relational data mapping and asynchronous background processing, significantly reducing manual revision overhead and generation turnaround times.
+The system generates every part of the Dokumen Informasi Produk (DIP) from one centralized data source. Version 2 rebuilt it as a Laravel 13 + Inertia/React application with a dedicated Python Celery worker: Laravel sends tasks straight to Redis (no more Python dispatcher script in between), QC and R&D lab documents go through in-app approval flows, and finished PDFs are delivered through an encrypted, password-protected viewer.
 
 ### Key Highlights
 
-- Dynamic BPOM-compliant PDF generation
-- Centralized relational data synchronization
-- Queue-based asynchronous processing
-- Secure internal document handling
-- Real-time Pusher notifications
-- Dynamic PDF merging engine
+- BPOM-compliant PDF generation: `.docx` templates via LibreOffice, module pages via Playwright, merge + watermark via pypdf
+- Laravel pushes Celery tasks directly to Redis (high / low priority), with every task tracked in the database
+- QC & R&D modules (stability, metal and microbial tests, COA, LPP / LPK, meskos) with WhatsApp & email approvals
+- Two PostgreSQL databases: application data and confidential DIP data (can run on a separate server)
+- Encrypted PDF viewer: short link + password, one-time token bound to IP and user agent, AES-GCM stream rendered by pdf.js
+- Approval API and signed single sign-on links for other internal systems
+- Real-time updates over private Pusher channels, Indonesian / English interface
+- Runs on Podman (FrankenPHP, Caddy, Redis, Postgres) with an encrypted `.env` in production
 
 ### Tech Stack
 
-`Flask` • `Laravel` • `PostgreSQL` • `ReactJS` • `Celery` • `Redis` • `FrankenPHP` • `Pusher`
+`Laravel 13` • `Inertia + React` • `Python` • `Celery` • `Redis` • `PostgreSQL` • `FrankenPHP` • `Playwright` • `LibreOffice` • `Pusher` • `Podman`
 
 ### System Architecture
 
-![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/architecture-dip.drawio.png)
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/architecture-dip.svg)
 
 ### Workflow
 
 #### Business Workflow
 
-![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/workflow-business-dip.drawio.png)
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/workflow-business-dip.svg)
 
 #### System Workflow
 
-![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/workflow-sistem-dip.drawio.png)
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/workflow-sistem-dip.svg)
 
 ### Screenshots
 
