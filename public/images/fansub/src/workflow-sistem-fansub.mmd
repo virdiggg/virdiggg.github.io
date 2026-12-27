@@ -1,0 +1,21 @@
+flowchart TB
+    A["POST upload<br/>captcha session, rate limit"] --> B{"Validate torrent,<br/>zip, config.json"}
+    B -->|"invalid"| X["Error shown, nothing queued"]
+    B -->|"valid"| C["process_torrent_task<br/>queue high_priority"]
+    C --> D["libtorrent download<br/>to job folder"]
+    D --> E{"encode flag?"}
+    E -->|"yes"| F["FFmpeg encode<br/>parameters from config.json"]
+    E -->|"no"| G
+    F --> G["Move to output folder"]
+    H["Celery beat<br/>every hour"] --> I["mux_files scanner<br/>queue low_priority"]
+    G -.-> I
+    I --> J{"New folders?"}
+    J -->|"no"| K["Wait for next scan"]
+    J -->|"yes"| L["process_mux_folder per folder<br/>queue mux_queue"]
+    L --> M["mkvmerge + CRC32 rename"]
+    M --> N["Upload to Pixeldrain<br/>(GDrive / S3 optional)"]
+    N --> O["notification.send<br/>queue low_priority, retry"]
+    O --> P[("Save release<br/>PostgreSQL")]
+    O --> Q["Discord webhook"]
+    O --> R["Pusher broadcast"]
+    L -->|"exception"| S["Move job to failed folder,<br/>log error"]

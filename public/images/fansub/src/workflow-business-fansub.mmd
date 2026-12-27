@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph Creative["Creative work (human)"]
+        T["Translate"] --> TM["Time"] --> TS["Typeset"]
+        TS --> Z["Zip attachments<br/>subtitles, fonts, config.json"]
+    end
+    Z --> U["Staff uploads .torrent + zip<br/>from the dashboard"]
+    subgraph Auto["Technical delivery (automated)"]
+        U --> V{"Upload valid?<br/>torrent, zip, config.json"}
+        V -->|"no"| U
+        V -->|"yes"| D["Download source video"]
+        D --> E{"Encoding requested?"}
+        E -->|"yes"| EN["Encode with config.json settings"] --> M
+        E -->|"no"| M["Mux video, audio, subtitles, fonts<br/>into MKV, CRC32 in file name"]
+        M --> UP["Upload to file host"]
+        UP --> R["Release published on home page"]
+        R --> N["Discord post + live update for viewers"]
+        M -->|"failure"| F["Job kept in failed folder<br/>for staff to retry"]
+    end

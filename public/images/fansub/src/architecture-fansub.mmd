@@ -1,0 +1,38 @@
+flowchart TB
+    Staff(["Staff<br/>encoders, uploaders, admins"])
+    Viewer(["Viewers"])
+
+    subgraph Api["api: FastAPI + Jinja2"]
+        Dash["Staff dashboard<br/>puzzle captcha, login lockout,<br/>rate limit, upload validation"]
+        Home["Public release list"]
+    end
+    Staff --> Dash
+    Viewer --> Home
+
+    Redis[("Redis<br/>Celery broker, cache, captcha")]
+    Dash -->|"download task"| Redis
+
+    subgraph Worker["worker + beat: Python Celery"]
+        Q1["high_priority<br/>torrent download (libtorrent),<br/>optional FFmpeg encode"]
+        Q2["mux_queue<br/>MKVToolNix mux + CRC32 name"]
+        Q3["low_priority<br/>notifications, partitions"]
+        Beat["Celery beat<br/>hourly output scan,<br/>bi-annual partition check"]
+    end
+    Redis --> Q1
+    Redis --> Q2
+    Redis --> Q3
+    Beat --> Redis
+    Q1 -->|"processed video<br/>to shared volume"| Q2
+
+    subgraph Data["Data"]
+        DB[("PostgreSQL<br/>users, releases (partitioned)")]
+        Vol[("Shared volume<br/>input, output, failed jobs")]
+    end
+    Q1 --> Vol
+    Q2 --> Vol
+    Q2 --> Host["Pixeldrain<br/>(GDrive / S3 optional)"]
+    Q3 --> DB
+    Home --> DB
+    Q3 --> Discord["Discord webhook"]
+    Q3 --> Pusher["Pusher<br/>real-time release update"]
+    Pusher --> Viewer

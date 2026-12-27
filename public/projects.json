@@ -144,10 +144,10 @@
                     "description": "Failed jobs move to a recovery folder, muxed files are kept when uploads fail, release data is partitioned and cached in Redis, and the full stack runs with one Podman script."
                 }
             ],
-            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/architecture-fansub.drawio.png",
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/architecture-fansub.svg",
             "workflow": {
-                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/workflow-business-fansub.drawio.png",
-                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/workflow-sistem-fansub.drawio.png"
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/workflow-business-fansub.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/workflow-sistem-fansub.svg"
             },
             "screenshots": [
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/fansub/mantan-wibu-1.png",
