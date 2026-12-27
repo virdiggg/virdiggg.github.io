@@ -1,0 +1,21 @@
+flowchart TB
+    subgraph Life["Employee lifecycle"]
+        R["Job posting, candidates,<br/>psychotest, offer"] --> O["Onboarding checklist,<br/>PKWT / PKWTT contract"]
+        O --> K["KPI, 360 review,<br/>training, letters, assets"]
+        K --> X["Resignation approved"]
+        X --> C["Exit clearance<br/>unreturned assets, loans, bond"]
+        C --> S["Final settlement<br/>severance per PP 35/2021"]
+    end
+
+    subgraph Month["Every month"]
+        A["Attendance<br/>geofence, selfie, shift, machine import"] --> L["Leave & overtime requests"]
+        L --> P{"Approval flow<br/>by level, unit, branch,<br/>delegation, escalation"}
+        P -->|"rejected"| L
+        P -->|"approved"| Q["Payroll period<br/>attendance cut-off, components"]
+        Q --> T["PPh 21 TER, BPJS,<br/>loans, proration"]
+        T --> V{"Payroll approval"}
+        V -->|"approved"| B["Bank transfer file,<br/>payslips to mHRIS"]
+        B --> J["Journal export, BPJS files,<br/>Coretax XML, 1721-A1"]
+    end
+    O -.-> A
+    S -.-> Q

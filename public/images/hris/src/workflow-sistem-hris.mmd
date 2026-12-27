@@ -1,0 +1,16 @@
+flowchart TB
+    U["Browser"] -->|"cookie"| N["Next.js BFF<br/>adds Bearer, X-Request-Id, X-Locale"]
+    M["mHRIS"] -->|"Bearer + X-Locale"| L
+    N --> L["Laravel middleware<br/>request id, locale, Sanctum"]
+    L --> G{"Gate / policy<br/>+ data scope by role"}
+    G -->|"denied"| E["Friendly 403 / 404,<br/>translated, no internals"]
+    G --> H["Controller + service<br/>validation, transaction"]
+    H --> D[("PostgreSQL")]
+    H --> AU["Audit log<br/>who, what, before / after"]
+    H --> AP["Approval engine<br/>next step, notify approver"]
+    AP --> OB[("Outbox")]
+    H --> WH["Webhook deliveries<br/>HMAC signed, retry with backoff"]
+    OB --> W["Go worker<br/>email, WhatsApp, web push"]
+    S["Scheduler"] --> R["Reminders & escalation<br/>contract / document expiry,<br/>trash & visitor retention"]
+    R --> OB
+    H -->|"500"| X["Generic message + request id<br/>details only in logs"]

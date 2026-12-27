@@ -14,6 +14,85 @@
     ],
     "projects": [
         {
+            "id": "nivira-hris",
+            "title": "Human Resource Information System (Nivira HRIS)",
+            "summary": "A complete HRIS for Indonesian companies, built to be sold to multiple clients: attendance with geofence and selfie, leave and overtime, payroll with PPh 21 TER and BPJS, KPI, contracts, letters, and final settlement. It ships as a Laravel 13 API, a Next.js 16 web app, an Expo mobile app (mHRIS), and a Go worker, with a data-driven approval engine and an integration API that lets the client's other systems (logistics, document control, ERP) share one employee source.",
+            "description": [
+                "Nivira HRIS replaces a legacy CodeIgniter HRIS with a modular system: the old business rules were ported as configurable data (approval flows, salary components, leave types, attendance modes) instead of hardcoded department checks, so one codebase serves many clients.",
+                "Employees work from the mHRIS app: clock in with geofence and selfie (optional face matching through CompreFace), request leave, overtime, business trips and claims, approve team requests, read payslips, and confirm web sign-ins from the phone. HR and finance work in the web app, which runs as an installable PWA.",
+                "Payroll follows Indonesian regulation: attendance cut-off, prorated salary for new joiners and leavers, PPh 21 with the TER method and December annual reconciliation, BPJS Kesehatan and Ketenagakerjaan with wage caps per regional minimum wage, loans, and severance under PP 35/2021. Approved periods produce bank transfer files, payslips, accounting journals, BPJS upload files, Coretax XML, and 1721-A1 tax slips.",
+                "Every request goes through one approval engine: flows are matched by level, unit, branch, and request type, support delegation while an approver is on leave, remind and escalate late approvals, and can require an electronic signature. Each change is written to an audit log with before and after values.",
+                "The web app never exposes tokens to the browser: a Next.js BFF keeps the Sanctum token in an httpOnly cookie and forwards each call with a request id that appears in API, worker, and audit logs. Error messages are friendly and bilingual (Indonesian and English, following the user's language), and server errors show only a short code while details stay in the logs.",
+                "Messages (email, WhatsApp through Fonnte or Wablas, web push) are written to an outbox and sent by a Go worker with retries. The same worker watermarks training materials and company documents, including per-downloader copies of DOCX, XLSX, and PDF files.",
+                "The system is built to integrate: other applications pull employees and the organization (branches, regions, superiors) through scoped API tokens, receive signed webhooks when employees join, change, or resign, open from an app launcher with HMAC-signed single sign-on, and can manage assets that then appear in the employee's asset list and exit clearance.",
+                "Personal data handling follows UU PDP: privacy consent, data retention with automatic purging, anonymization of former employees, encrypted backups with an optional offsite copy, two-factor login, session management, and a trash bin with restore and scheduled cleanup."
+            ],
+            "techStack": [
+                "PHP (Laravel 13)",
+                "FrankenPHP",
+                "Next.js 16 (React 19)",
+                "Expo / React Native",
+                "Go",
+                "PostgreSQL 18",
+                "Sanctum + Spatie Permission",
+                "CompreFace",
+                "S3-compatible storage",
+                "Podman"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Data-driven Approval Engine",
+                    "description": "One engine for leave, overtime, payroll, HR forms, and more. Flows matched by level, unit, branch, and type, with delegation, reminders, escalation to the next superior, partner-supervisor approval for shift swaps, and optional e-signatures."
+                },
+                {
+                    "title": "Indonesian Payroll Compliance",
+                    "description": "PPh 21 TER with annual reconciliation, BPJS with regional wage caps, proration, loans, and PP 35/2021 severance. Outputs bank transfer files, journals, BPJS files, Coretax XML, and 1721-A1 slips."
+                },
+                {
+                    "title": "Attendance That Is Hard to Fake",
+                    "description": "Geofence per branch, selfie with optional face matching and liveness, shift schedules and swaps, machine log import with PIN reconciliation, and field visits with location."
+                },
+                {
+                    "title": "Employee Mobile App (mHRIS)",
+                    "description": "Clock in, requests, approvals, payslips, KPI and 360 reviews, kudos, and approval of web sign-ins by matching a number on the phone. Bilingual, with an app lock and screenshot protection on sensitive screens."
+                },
+                {
+                    "title": "Integration-first Design",
+                    "description": "Scoped read API with cursor pagination, HMAC-signed webhooks with retry and delivery history, an outbound SSO launcher for the client's other apps, and an asset write API so a logistics system can own asset data."
+                },
+                {
+                    "title": "Security and Traceability",
+                    "description": "Tokens kept server-side behind a BFF, TOTP and device approval, session control, request ids across services, an audit log with before and after values, watermarked pages and downloads, and no internals in error messages."
+                },
+                {
+                    "title": "Full Employee Lifecycle",
+                    "description": "Careers page and psychotests, onboarding and offboarding checklists, PKWT contract compliance and expiry alerts, KPI and 360 reviews, letters with QR verification, assets, exit clearance, and final settlement."
+                },
+                {
+                    "title": "Built for Multiple Clients",
+                    "description": "Branding per client, configurable settings per module, server-built menus per role, guestbook with QR per location, report center, and full Indonesian and English translations, including server messages."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/architecture-hris.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/workflow-business-hris.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/workflow-sistem-hris.svg"
+            },
+            "note": "Screenshots are taken from a local environment with seeded sample data (PT Contoh Sejahtera). All names and figures are fictional.",
+            "screenshots": [
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-1.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-2.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-3.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-4.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-5.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-6.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-7.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-8.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-9.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-10.png"
+            ]
+        },
+        {
             "id": "mantan-wibu",
             "title": "Automated Video Media Processing & Distribution Pipeline",
             "summary": "An event-driven media automation pipeline designed to modernize the fansubbing workflow. By automating the entire technical delivery pipeline, including encoding, muxing, and distribution, the system eliminates manual bottlenecks and reduces operational workload, allowing localization teams to focus purely on human-driven creative tasks like translation and typesetting.",

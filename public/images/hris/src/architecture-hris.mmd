@@ -1,0 +1,41 @@
+flowchart TB
+    Staff(["Employees, supervisors, HR, finance"])
+    Phone(["mHRIS app<br/>Expo, Android / iOS"])
+    Public(["Guests & candidates<br/>guestbook QR, careers, psychotest"])
+    Apps(["Client's other apps<br/>logistics, DIP, ERP, BI"])
+
+    subgraph Web["web: Next.js 16 (standalone)"]
+        UI["React UI, PWA, ID / EN<br/>server-built menu per role"]
+        BFF["BFF proxy /api/*<br/>httpOnly cookie to Bearer,<br/>X-Request-Id, X-Locale"]
+        UI --> BFF
+    end
+    Staff --> UI
+    Public --> UI
+
+    subgraph Api["api: Laravel 13 on FrankenPHP"]
+        Rest["REST API<br/>Sanctum, Spatie roles, 2FA,<br/>approval flow engine, audit log"]
+        Integ["Integration API v1<br/>scoped tokens, webhooks,<br/>outbound SSO launcher"]
+        Sched["scheduler + queue<br/>reminders, escalation,<br/>contract expiry, data retention"]
+    end
+    BFF -->|"internal network only"| Rest
+    Phone -->|"Bearer token"| Rest
+    Apps <-->|"pull / webhook / SSO"| Integ
+
+    subgraph Worker["worker: Go"]
+        Outbox["Outbox sender<br/>email, WhatsApp, web push"]
+        Office["DOCX / XLSX / PDF watermark<br/>per downloader"]
+    end
+
+    subgraph Data["Data"]
+        DB[("PostgreSQL 18<br/>employees, attendance, payroll,<br/>approvals, outbox, audit")]
+        Store[("File storage<br/>local volume or S3")]
+        Backup[("Encrypted pg_dump<br/>+ optional rclone offsite")]
+    end
+    Rest --> DB
+    Rest --> Store
+    Sched --> DB
+    DB --> Outbox
+    Outbox --> Ext["SMTP, Fonnte / Wablas,<br/>Web Push"]
+    Office --> Store
+    DB --> Backup
+    Rest --> Face["CompreFace<br/>selfie face match (optional)"]

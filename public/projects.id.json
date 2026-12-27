@@ -1,5 +1,54 @@
 {
     "projects": {
+        "nivira-hris": {
+            "title": "Sistem Informasi SDM (Nivira HRIS)",
+            "summary": "HRIS lengkap untuk perusahaan di Indonesia yang dijual ke banyak klien: presensi dengan geofence dan selfie, cuti dan lembur, payroll dengan PPh 21 TER dan BPJS, KPI, kontrak, surat, sampai hak akhir. Terdiri dari API Laravel 13, web Next.js 16, aplikasi HP Expo (mHRIS), dan worker Go, dengan mesin approval berbasis data dan API integrasi supaya sistem lain milik klien (logistik, pengendalian dokumen, ERP) memakai satu sumber data karyawan.",
+            "description": [
+                "Nivira HRIS menggantikan HRIS lama berbasis CodeIgniter dengan sistem modular: aturan bisnis lama dipindahkan menjadi data yang bisa diatur (alur approval, komponen gaji, jenis cuti, mode presensi), bukan cek departemen yang ditulis di kode, sehingga satu kode melayani banyak klien.",
+                "Karyawan bekerja dari aplikasi mHRIS: absen dengan geofence dan selfie (pencocokan wajah opsional lewat CompreFace), mengajukan cuti, lembur, perjalanan dinas, dan klaim, menyetujui pengajuan tim, membaca slip gaji, dan mengonfirmasi login web dari HP. HR dan finance bekerja di web yang bisa dipasang sebagai PWA.",
+                "Payroll mengikuti regulasi Indonesia: cut-off presensi, gaji prorata untuk karyawan baru dan keluar, PPh 21 metode TER dengan rekonsiliasi tahunan di Desember, BPJS Kesehatan dan Ketenagakerjaan dengan batas upah per UMK, pinjaman, dan pesangon sesuai PP 35/2021. Periode yang disetujui menghasilkan file transfer bank, slip gaji, jurnal akuntansi, file unggah BPJS, XML Coretax, dan bukti potong 1721-A1.",
+                "Semua pengajuan melewati satu mesin approval: alur dipilih berdasarkan level, unit, cabang, dan jenis pengajuan, mendukung delegasi saat approver cuti, mengingatkan dan mengeskalasi approval yang terlambat, dan bisa mewajibkan tanda tangan elektronik. Setiap perubahan tercatat di audit log beserta nilai sebelum dan sesudahnya.",
+                "Web tidak pernah membuka token ke browser: BFF Next.js menyimpan token Sanctum di cookie httpOnly dan meneruskan setiap panggilan dengan request id yang muncul di log API, worker, dan audit. Pesan error ramah dan dwibahasa (Indonesia dan Inggris, mengikuti bahasa pengguna), dan error server hanya menampilkan kode singkat sementara detailnya tetap di log.",
+                "Pesan (email, WhatsApp lewat Fonnte atau Wablas, web push) ditulis ke outbox lalu dikirim worker Go dengan retry. Worker yang sama memberi watermark pada materi pelatihan dan dokumen perusahaan, termasuk salinan per pengunduh untuk file DOCX, XLSX, dan PDF.",
+                "Sistem dirancang untuk terintegrasi: aplikasi lain menarik data karyawan dan organisasi (cabang, area, atasan) lewat token API berizin, menerima webhook bertanda tangan saat karyawan masuk, berubah, atau keluar, dibuka dari peluncur aplikasi dengan single sign-on bertanda tangan HMAC, dan bisa mengelola aset yang lalu tampil di daftar aset karyawan dan exit clearance.",
+                "Pengelolaan data pribadi mengikuti UU PDP: persetujuan privasi, masa simpan data dengan penghapusan otomatis, anonimisasi mantan karyawan, backup terenkripsi dengan salinan offsite opsional, login dua langkah, manajemen sesi, dan tempat sampah dengan pemulihan serta pembersihan terjadwal."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Mesin Approval Berbasis Data",
+                    "description": "Satu mesin untuk cuti, lembur, payroll, formulir HR, dan lainnya. Alur dipilih berdasarkan level, unit, cabang, dan jenis, dengan delegasi, pengingat, eskalasi ke atasan berikutnya, persetujuan atasan rekan untuk tukar shift, dan tanda tangan elektronik opsional."
+                },
+                {
+                    "title": "Payroll Sesuai Regulasi Indonesia",
+                    "description": "PPh 21 TER dengan rekonsiliasi tahunan, BPJS dengan batas upah per UMK, prorata, pinjaman, dan pesangon PP 35/2021. Menghasilkan file transfer bank, jurnal, file BPJS, XML Coretax, dan bukti potong 1721-A1."
+                },
+                {
+                    "title": "Presensi yang Sulit Dipalsukan",
+                    "description": "Geofence per cabang, selfie dengan pencocokan wajah dan liveness opsional, jadwal dan tukar shift, impor log mesin dengan rekonsiliasi PIN, dan kunjungan lapangan dengan lokasi."
+                },
+                {
+                    "title": "Aplikasi HP Karyawan (mHRIS)",
+                    "description": "Absen, pengajuan, approval, slip gaji, KPI dan review 360, kudos, dan persetujuan login web dengan mencocokkan angka di HP. Dwibahasa, dengan kunci aplikasi dan perlindungan screenshot di layar sensitif."
+                },
+                {
+                    "title": "Dirancang untuk Integrasi",
+                    "description": "API baca berizin dengan paginasi kursor, webhook bertanda tangan HMAC dengan retry dan riwayat pengiriman, peluncur SSO ke aplikasi lain milik klien, dan API tulis aset supaya sistem logistik bisa menjadi pemilik data aset."
+                },
+                {
+                    "title": "Keamanan dan Jejak Audit",
+                    "description": "Token tersimpan di server di balik BFF, TOTP dan persetujuan perangkat, kontrol sesi, request id lintas layanan, audit log dengan nilai sebelum dan sesudah, watermark di halaman dan unduhan, dan tanpa detail internal di pesan error."
+                },
+                {
+                    "title": "Siklus Hidup Karyawan Lengkap",
+                    "description": "Halaman karir dan psikotes, checklist onboarding dan offboarding, kepatuhan kontrak PKWT dan pengingat habis kontrak, KPI dan review 360, surat dengan verifikasi QR, aset, exit clearance, dan hak akhir."
+                },
+                {
+                    "title": "Siap untuk Banyak Klien",
+                    "description": "Branding per klien, pengaturan per modul, menu dari server per role, buku tamu dengan QR per lokasi, pusat laporan, dan terjemahan Indonesia dan Inggris yang lengkap, termasuk pesan dari server."
+                }
+            ],
+            "note": "Screenshot diambil dari lingkungan lokal dengan data contoh hasil seed (PT Contoh Sejahtera). Semua nama dan angka fiktif."
+        },
         "mantan-wibu": {
             "title": "Pipeline Otomatis Pemrosesan & Distribusi Media Video",
             "summary": "Pipeline otomasi media berbasis event untuk memodernisasi alur kerja fansub. Seluruh pengiriman teknis, mulai dari encoding, muxing, sampai distribusi, berjalan otomatis sehingga tidak ada lagi hambatan manual dan beban operasional berkurang. Tim lokalisasi bisa fokus penuh pada pekerjaan kreatif oleh manusia seperti penerjemahan dan typesetting.",
