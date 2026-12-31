@@ -278,7 +278,7 @@ Built specifically for internal R&D operations, the platform prioritizes simplic
 
 ## Browser-based Invoice Generator with PDF API
 
-🔗 **Live Demo:** https://invoice-fes.vercel.app/
+🔗 **Live Demo:** https://nagihin.nivira.space
 
 ### Overview
 
@@ -317,21 +317,21 @@ A single shared layout engine renders the live preview, PDF/PNG/JPEG downloads, 
 
 # nivira.space — Free Browser-based Tools
 
-A suite of free, privacy-first web tools. Every tool runs entirely in the browser with no account and no backend, and ships with a strict Content Security Policy so files never leave the user's device. All tools are bilingual (English and Indonesian), prerendered for SEO, and deployed as static sites on Vercel.
+A suite of free, privacy-first web tools. Every tool runs entirely in the browser with no account and no backend, and ships with a strict Content Security Policy so files never leave the user's device. All tools are bilingual (English and Indonesian), prerendered for SEO, and self-hosted as Podman containers behind a Caddy gateway with automatic HTTPS, each on its own `*.nivira.space` subdomain.
 
 `React` • `Vite` • `Canvas API` • `jsPDF` • `pdf.js` • `Papa Parse` • `hyparquet` • `fflate`
 
 | Tool | What it does | Live |
 |---|---|---|
-| **Tandatangan** — Signature Maker | Draw a signature and download it as PNG or PDF | https://nivira-tandatangan.vercel.app |
-| **Tandai** — Watermark & Redaction | Watermark, strike through, or black out parts of JPG, PNG, WebP, and PDF files | https://nivira-tandai.vercel.app |
-| **Kecilin** — Photo Compressor | Shrink photos to a maximum KB, width, or height for strict upload forms | https://nivira-kecilin.vercel.app |
-| **Nagihin** — Invoice Generator | Build invoices as PDF/PNG/JPEG, with a PDF API (see above) | https://invoice-fes.vercel.app |
-| **Slipgaji** — Payslip Generator | Generate PDF payslips for many employees at once | https://nivira-slipgaji.vercel.app |
-| **Timbangin** — Volumetric Weight Calculator | Compare actual vs. volumetric weight and the chargeable weight per Indonesian courier | https://nivira-timbangin.vercel.app |
-| **Kedaluwarsa** — Expiry & Batch Code Calculator | Calculate expiry dates, generate batch codes from patterns, and print labels | https://kedaluwarsa.vercel.app |
-| **Samarin** — Data Anonymizer | Mask personal data in CSV, TXT, TSV, XLSX, and Parquet files with JSON rules | https://samarin-hazel.vercel.app |
-| **Rapiin** — Data Cleaner | Deduplicate, trim, standardize dates, and validate columns in tabular files | https://rapiin-eight.vercel.app |
+| **Tandatangan** — Signature Maker | Draw a signature and download it as PNG or PDF | https://tandatangan.nivira.space |
+| **Tandai** — Watermark & Redaction | Watermark, strike through, or black out parts of JPG, PNG, WebP, and PDF files | https://tandai.nivira.space |
+| **Kecilin** — Photo Compressor | Shrink photos to a maximum KB, width, or height for strict upload forms | https://kecilin.nivira.space |
+| **Nagihin** — Invoice Generator | Build invoices as PDF/PNG/JPEG, with a PDF API (see above) | https://nagihin.nivira.space |
+| **Slipgaji** — Payslip Generator | Generate PDF payslips for many employees at once | https://slipgaji.nivira.space |
+| **Timbangin** — Volumetric Weight Calculator | Compare actual vs. volumetric weight and the chargeable weight per Indonesian courier | https://timbangin.nivira.space |
+| **Kedaluwarsa** — Expiry & Batch Code Calculator | Calculate expiry dates, generate batch codes from patterns, and print labels | https://kedaluwarsa.nivira.space |
+| **Samarin** — Data Anonymizer | Mask personal data in CSV, TXT, TSV, XLSX, and Parquet files with JSON rules | https://samarin.nivira.space |
+| **Rapiin** — Data Cleaner | Deduplicate, trim, standardize dates, and validate columns in tabular files | https://rapiin.nivira.space |
 
 ## Diagrams
 

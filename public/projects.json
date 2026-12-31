@@ -18,7 +18,7 @@
             "title": "Human Resource Information System (Nivira HRIS)",
             "summary": "A complete HRIS for Indonesian companies, built to be sold to multiple clients: attendance with geofence and selfie, leave and overtime, payroll with PPh 21 TER and BPJS, KPI, contracts, letters, and final settlement. It ships as a Laravel 13 API, a Next.js 16 web app, an Expo mobile app (mHRIS), and a Go worker, with a data-driven approval engine and an integration API that lets the client's other systems (logistics, document control, ERP) share one employee source.",
             "description": [
-                "Nivira HRIS replaces a legacy CodeIgniter HRIS with a modular system: the old business rules were ported as configurable data (approval flows, salary components, leave types, attendance modes) instead of hardcoded department checks, so one codebase serves many clients.",
+                "Nivira HRIS is modular and data-driven: business rules live as configurable data (approval flows, salary components, leave types, attendance modes) instead of hardcoded department checks, so one codebase serves many clients with different policies.",
                 "Employees work from the mHRIS app: clock in with geofence and selfie (optional face matching through CompreFace), request leave, overtime, business trips and claims, approve team requests, read payslips, and confirm web sign-ins from the phone. HR and finance work in the web app, which runs as an installable PWA.",
                 "Payroll follows Indonesian regulation: attendance cut-off, prorated salary for new joiners and leavers, PPh 21 with the TER method and December annual reconciliation, BPJS Kesehatan and Ketenagakerjaan with wage caps per regional minimum wage, loans, and severance under PP 35/2021. Approved periods produce bank transfer files, payslips, accounting journals, BPJS upload files, Coretax XML, and 1721-A1 tax slips.",
                 "Every request goes through one approval engine: flows are matched by level, unit, branch, and request type, support delegation while an approver is on leave, remind and escalate late approvals, and can require an electronic signature. Each change is written to an audit log with before and after values.",
@@ -450,7 +450,7 @@
                 "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/invoice/workflow-business-invoice.svg",
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/invoice/workflow-sistem-invoice.svg"
             },
-            "liveUrl": "https://invoice-fes.vercel.app/",
+            "liveUrl": "https://nagihin.nivira.space",
             "screenshots": []
         },
         {
@@ -491,7 +491,7 @@
                 "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandatangan/workflow-business-tandatangan.svg",
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandatangan/workflow-sistem-tandatangan.svg"
             },
-            "liveUrl": "https://nivira-tandatangan.vercel.app",
+            "liveUrl": "https://tandatangan.nivira.space",
             "screenshots": []
         },
         {
@@ -533,7 +533,7 @@
                 "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandai/workflow-business-tandai.svg",
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/tandai/workflow-sistem-tandai.svg"
             },
-            "liveUrl": "https://nivira-tandai.vercel.app",
+            "liveUrl": "https://tandai.nivira.space",
             "screenshots": []
         },
         {
@@ -574,7 +574,7 @@
                 "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kecilin/workflow-business-kecilin.svg",
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kecilin/workflow-sistem-kecilin.svg"
             },
-            "liveUrl": "https://nivira-kecilin.vercel.app",
+            "liveUrl": "https://kecilin.nivira.space",
             "screenshots": []
         },
         {
@@ -615,7 +615,7 @@
                 "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/slipgaji/workflow-business-slipgaji.svg",
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/slipgaji/workflow-sistem-slipgaji.svg"
             },
-            "liveUrl": "https://nivira-slipgaji.vercel.app",
+            "liveUrl": "https://slipgaji.nivira.space",
             "screenshots": []
         },
         {
@@ -655,7 +655,7 @@
                 "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/timbangin/workflow-business-timbangin.svg",
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/timbangin/workflow-sistem-timbangin.svg"
             },
-            "liveUrl": "https://nivira-timbangin.vercel.app",
+            "liveUrl": "https://timbangin.nivira.space",
             "screenshots": []
         },
         {
@@ -695,7 +695,7 @@
                 "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kedaluwarsa/workflow-business-kedaluwarsa.svg",
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/kedaluwarsa/workflow-sistem-kedaluwarsa.svg"
             },
-            "liveUrl": "https://kedaluwarsa.vercel.app",
+            "liveUrl": "https://kedaluwarsa.nivira.space",
             "screenshots": []
         },
         {
@@ -738,7 +738,7 @@
                 "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/samarin/workflow-business-samarin.svg",
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/samarin/workflow-sistem-samarin.svg"
             },
-            "liveUrl": "https://samarin-hazel.vercel.app",
+            "liveUrl": "https://samarin.nivira.space",
             "screenshots": []
         },
         {
@@ -781,7 +781,7 @@
                 "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/rapiin/workflow-business-rapiin.svg",
                 "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/rapiin/workflow-sistem-rapiin.svg"
             },
-            "liveUrl": "https://rapiin-eight.vercel.app",
+            "liveUrl": "https://rapiin.nivira.space",
             "screenshots": []
         }
     ],
