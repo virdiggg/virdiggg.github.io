@@ -1,0 +1,44 @@
+flowchart TB
+    subgraph Clients["Clients"]
+        Web["Browser / PWA<br/>offline-capable"]
+        Desk["Desktop app<br/>Electron (Windows, macOS, Linux)"]
+        Mob["Mobile app<br/>Capacitor (Android, iPhone)"]
+    end
+
+    subgraph Gateway["Caddy gateway (automatic HTTPS)"]
+        Full["playnara.nivira.space<br/>full version, login required"]
+        Demo["playnara-demo.nivira.space<br/>demo, no account"]
+        Gate["forward_auth<br/>game files held until login"]
+    end
+
+    subgraph Game["Game container (Caddy, static)"]
+        App["React + Vite build<br/>120 quizzes, worksheets, mascots"]
+        Local[("localStorage<br/>players, stars, progress")]
+    end
+
+    subgraph Backend["playnara-be (Bun + Elysia), internal only"]
+        Auth["Accounts & sessions<br/>device limit, password reset"]
+        Sync["Progress sync"]
+        School["School mode<br/>classes, picture passwords"]
+        Quota["Demo quota<br/>per hashed IP per day"]
+        Panel["Admin / teacher panel"]
+        DB[("SQLite<br/>volume, daily backup")]
+        Auth --> DB
+        Sync --> DB
+        School --> DB
+        Quota --> DB
+        Panel --> DB
+    end
+
+    Web --> Full
+    Web --> Demo
+    Desk -->|"API"| Full
+    Mob -->|"API"| Full
+    Full --> Gate
+    Gate -->|"session valid"| App
+    Gate -->|"/api/auth/gate"| Auth
+    Full -->|"/api, /panel"| Backend
+    Demo --> App
+    Demo -->|"/api/demo only"| Quota
+    App <--> Local
+    Mail["Resend email / WhatsApp admin"] <-.->|"password reset"| Auth

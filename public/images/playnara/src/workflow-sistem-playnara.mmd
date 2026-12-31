@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor U as Child / parent
+    participant C as Caddy gateway
+    participant B as playnara-be (Bun)
+    participant DB as SQLite
+    participant G as Game container
+
+    U->>C: GET playnara.nivira.space/
+    C->>B: forward_auth /api/auth/gate (cookie)
+    B-->>C: 401 no session
+    C-->>U: 302 /login
+    U->>C: POST /api/auth/login
+    C->>B: username + password, device id
+    B->>DB: Check password, device limit (4), terms version
+    B-->>U: HttpOnly session cookie (apps: Bearer token)
+    U->>C: GET / (with session)
+    C->>B: forward_auth
+    B-->>C: 200 valid
+    C->>G: Serve game files
+    G-->>U: App, quiz data, worksheets
+    U->>U: Play, stars saved to localStorage
+    U->>C: PUT /api/progress (snapshot)
+    C->>B: Forward
+    B->>DB: Save snapshot, update device last seen
+
+    Note over U,G: Demo site: no login
+    U->>C: GET playnara-demo.nivira.space/api/demo
+    C->>B: Only /api/demo* is forwarded
+    B->>DB: Count games for hash(IP + daily salt)
+    B-->>U: Remaining games today

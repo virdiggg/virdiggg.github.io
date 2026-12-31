@@ -315,6 +315,61 @@ A single shared layout engine renders the live preview, PDF/PNG/JPEG downloads, 
 
 ---
 
+## Educational Quiz Games for Kids (Playnara)
+
+🔗 **Live Demo:** https://playnara-demo.nivira.space
+
+### Overview
+
+A learning game for children aged 2 to 12 with 120 math, logic, and early coding quizzes across Toddler, Pre-K, Kindergarten, and Grade 1-6.
+
+It runs as a website, an offline PWA, a desktop app, and an Android or iPhone app, with printable worksheets and a mascot companion. The licensed version uses accounts with device limits, progress sync, and a school mode; the public demo needs no account.
+
+### Key Highlights
+
+- 120 quizzes with 25 stages each across Easy, Medium, and Hard, including early coding (Bee-Bot grid, pixel codes, Caesar cipher, binary)
+- Wrong or hinted answers are repeated at the end of the stage; questions are illustrated, animated, and read aloud
+- Printable worksheets for 117 quizzes with answer key and QR code
+- One React + Vite codebase for web, offline PWA, Electron desktop, and Capacitor Android / iPhone, with a separate app per grade level
+- Licensed site behind a Caddy gateway that holds game files until login (forward_auth)
+- Bun + Elysia + SQLite backend: four devices per account, progress sync, password reset by email or WhatsApp, flags for shared accounts
+- School mode: classes, login cards, picture-password sign-in for young students, CSV reports
+- Demo without accounts, with a daily quota per browser and per IP stored only as a salted hash
+
+### Tech Stack
+
+`React 19` • `Vite` • `Bun` • `Elysia` • `SQLite` • `Caddy` • `Electron` • `Capacitor` • `Podman`
+
+### System Architecture
+
+![Architecture](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/architecture-playnara.svg)
+
+### Workflow
+
+#### Business Workflow
+
+![Business Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/workflow-business-playnara.svg)
+
+#### System Workflow (login, sync, demo quota)
+
+![System Workflow](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/workflow-sistem-playnara.svg)
+
+### Screenshots
+
+| Home | Stage Map |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-1.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-2.png) |
+
+| Quiz: Monster Lift | Quiz: Picture Puzzle |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-3.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-4.png) |
+
+| Star Album | Printable Worksheet |
+|---|---|
+| ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-7.png) | ![](https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-9.png) |
+
+---
+
 # nivira.space — Free Browser-based Tools
 
 A suite of free, privacy-first web tools. Every tool runs entirely in the browser with no account and no backend, and ships with a strict Content Security Policy so files never leave the user's device. All tools are bilingual (English and Indonesian), prerendered for SEO, and self-hosted as Podman containers behind a Caddy gateway with automatic HTTPS, each on its own `*.nivira.space` subdomain.

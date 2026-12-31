@@ -1,0 +1,17 @@
+flowchart TB
+    A["Parent or school buys a license"] --> B["Admin creates the account in the panel<br/>family, teacher, or school"]
+    B --> C["First login: change password,<br/>accept the license terms"]
+    C --> D{"Who plays?"}
+    D -->|"family"| E["Up to 4 devices per account,<br/>several child profiles"]
+    D -->|"school"| F["Teacher makes classes and login cards,<br/>students sign in with 3 secret pictures"]
+    E --> G["Child picks a grade:<br/>Toddler, Pre-K, Kindergarten, Grade 1-6"]
+    F --> G
+    G --> H["Quiz: 25 stages, Easy / Medium / Hard,<br/>read-aloud questions, hints"]
+    H --> I{"All answers right?"}
+    I -->|"wrong or used a hint"| J["Question repeated at the end"] --> H
+    I -->|"yes"| K["Stars, streak, next stage unlocked"]
+    K --> L["Star album, leaderboard,<br/>mascot closet"]
+    K --> M["Progress synced to other devices"]
+    M --> N["Parents and teachers see results<br/>per child / per class (CSV)"]
+    G --> O["Printable worksheets<br/>same questions, answer key, QR"]
+    P["Visitor on nivira.space"] --> Q["Demo: no account,<br/>limited games per day"] --> R["Buys a license"] --> A

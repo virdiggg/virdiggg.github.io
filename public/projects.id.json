@@ -243,6 +243,51 @@
                 }
             ]
         },
+        "nivira-playnara": {
+            "title": "Game Kuis Edukasi untuk Anak (Playnara)",
+            "summary": "Game belajar untuk anak usia 2 sampai 12 tahun dengan 120 kuis matematika, logika, dan coding dasar untuk Toddler, Pre-K, TK, dan SD kelas 1-6. Bisa dipakai sebagai website, PWA offline, aplikasi desktop, serta aplikasi Android dan iPhone, lengkap dengan lembar kerja cetak dan maskot pendamping. Versi berbayar memakai akun dengan batas perangkat, sinkron progres, dan mode sekolah; demo publik tanpa akun.",
+            "description": [
+                "Playnara mengubah latihan menjadi kuis singkat: tiap kuis punya 25 stage yang dibuka berurutan dari Mudah, Sedang, sampai Sulit, soalnya bergambar dan beranimasi (mobil berjalan sesuai lampu, jaring kubus terlipat jadi kubus 3D, lebah robot terbang ke bunga), dan setiap soal bisa dibacakan dalam bahasa Indonesia. Jawaban yang salah atau memakai petunjuk muncul lagi di akhir, jadi stage baru selesai setelah anak menjawabnya dengan benar.",
+                "Game ini adalah aplikasi React dan Vite yang menyimpan pemain, bintang, dan progres di perangkat, sehingga bisa dipakai offline. Kode yang sama dikemas dengan Electron untuk Windows, macOS, dan Linux, serta dengan Capacitor untuk Android dan iPhone, dan tiap jenjang bisa dibangun sebagai aplikasi sendiri. Semua emoji dan simbol dirender sebagai SVG dan font ikut dibundel, sehingga tampilannya sama di semua perangkat.",
+                "Versi berlisensi dilayani di belakang gateway Caddy yang menahan semua file game sampai sesi login sah (forward_auth ke backend). Backend-nya layanan kecil Bun dan Elysia dengan SQLite: login username dan password dengan ganti password wajib dan persetujuan lisensi, batas empat perangkat aktif per akun, reset password lewat email atau WhatsApp, sinkron progres antar perangkat, dan panel admin yang menandai akun yang tampak dibagikan atau dijual ulang.",
+                "Sekolah mendapat kelas dengan kode kelas, kartu login yang bisa dicetak, dan login murid dengan tiga gambar rahasia sebagai pengganti password, ditambah laporan per kelas dalam CSV. Lembar kerja cetak tersedia untuk 117 kuis dengan soal yang sama seperti versi layar, tingkat yang dipilih, kunci jawaban, dan QR code kembali ke game.",
+                "Demo publik dibangun dari kode yang sama tanpa akun: beberapa permainan per hari, dihitung di browser dan oleh backend per IP, dengan IP yang hanya disimpan sebagai hash bergaram harian. Dari domain demo hanya endpoint demo yang bisa dijangkau. Kedua situs berjalan sebagai container Podman dengan HTTPS otomatis dan backup database harian."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "120 Kuis untuk Usia 2-12",
+                    "description": "Matematika, logika, dan coding dasar (grid Bee-Bot, kode arah, kode piksel, sandi Caesar, biner) per jenjang, masing-masing 25 stage dan tiga tingkat."
+                },
+                {
+                    "title": "Belajar dari Kesalahan",
+                    "description": "Jawaban salah dan yang memakai petunjuk diulang di akhir stage; jumlah bintang mengikuti berapa kali harus mengulang."
+                },
+                {
+                    "title": "Dibacakan & Beranimasi",
+                    "description": "Soal, petunjuk, dan ucapan maskot dibacakan dalam bahasa Indonesia; jawaban benar memutar animasi hasilnya."
+                },
+                {
+                    "title": "Lembar Kerja Cetak",
+                    "description": "Lembar kerja untuk 117 kuis dengan pilihan tingkat dan jumlah lembar, kunci jawaban, dan QR code ke game."
+                },
+                {
+                    "title": "Satu Kode, Semua Platform",
+                    "description": "Website, PWA offline, desktop Electron, Android dan iPhone lewat Capacitor, serta aplikasi terpisah per jenjang."
+                },
+                {
+                    "title": "Akun yang Sulit Dibagikan",
+                    "description": "Gerbang di depan semua file game, empat perangkat per akun, ganti password wajib saat login pertama, dan tanda untuk akun yang dipakai dari banyak IP."
+                },
+                {
+                    "title": "Mode Sekolah",
+                    "description": "Kelas, kartu login, login gambar rahasia untuk murid kecil, akun guru, dan laporan CSV per kelas."
+                },
+                {
+                    "title": "Demo yang Menjaga Privasi",
+                    "description": "Tanpa akun, jatah permainan harian per browser dan per IP yang di-hash, dan hanya endpoint demo yang terbuka di domain demo."
+                }
+            ]
+        },
         "nivira-tandatangan": {
             "title": "Pembuat Tanda Tangan di Browser",
             "summary": "Gambar tanda tangan di browser lalu unduh sebagai PNG transparan atau PDF. Tidak ada yang diupload atau disimpan, dan halamannya memblokir semua request keluar.",

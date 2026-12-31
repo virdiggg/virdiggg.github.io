@@ -454,6 +454,80 @@
             "screenshots": []
         },
         {
+            "id": "nivira-playnara",
+            "title": "Educational Quiz Games for Kids (Playnara)",
+            "summary": "A learning game for children aged 2 to 12 with 120 math, logic, and early coding quizzes across Toddler, Pre-K, Kindergarten, and Grade 1-6. It runs as a website, an offline PWA, a desktop app, and an Android or iPhone app, with printable worksheets and a mascot companion. The paid version uses accounts with device limits, progress sync, and a school mode; the public demo needs no account.",
+            "description": [
+                "Playnara turns practice into short quizzes: each quiz has 25 stages that unlock in order across Easy, Medium, and Hard, questions are illustrated and animated (a car moves with the traffic light, a cube net folds into a 3D cube, a robot bee flies to the flower), and every question can be read aloud in Indonesian. Wrong answers or answers that used a hint come back at the end, so a stage is only finished once the child gets them right.",
+                "The game is a React and Vite app that keeps players, stars, and progress on the device, so it works offline. The same code is packaged with Electron for Windows, macOS, and Linux and with Capacitor for Android and iPhone, and each grade level can be built as its own app. Every emoji and symbol is rendered as SVG and the font is bundled, so the game looks the same on every device.",
+                "The licensed version is served behind a Caddy gateway that holds every game file until the session is valid (forward_auth to the backend). The backend is a small Bun and Elysia service with SQLite: username and password login with a forced password change and license acceptance, a limit of four active devices per account, password reset by email or WhatsApp, progress sync between devices, and an admin panel that flags accounts that look shared or resold.",
+                "Schools get classes with class codes, printable login cards, and student sign-in with three secret pictures instead of a password, plus per-class reports in CSV. Printable worksheets cover 117 quizzes with the same questions as the screen version, a chosen difficulty, an answer key, and a QR code back to the game.",
+                "The public demo is built from the same code without accounts: it allows a few games per day, counted in the browser and by the backend per IP, where the IP is stored only as a hash with a daily salt. Only the demo endpoints are reachable from the demo domain. Both sites run as Podman containers with automatic HTTPS and a daily database backup."
+            ],
+            "techStack": [
+                "React 19",
+                "Vite",
+                "Bun",
+                "Elysia",
+                "SQLite",
+                "Caddy",
+                "Electron",
+                "Capacitor",
+                "Podman"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "120 Quizzes for Ages 2-12",
+                    "description": "Math, logic, and early coding (Bee-Bot grid, direction codes, pixel codes, Caesar cipher, binary) grouped by grade, with 25 stages and three difficulty levels each."
+                },
+                {
+                    "title": "Learn From Mistakes",
+                    "description": "Wrong answers and hinted answers are repeated at the end of the stage; stars reflect how many retries were needed."
+                },
+                {
+                    "title": "Read Aloud & Animated",
+                    "description": "Questions, hints, and mascot speech are read aloud in Indonesian; correct answers play a short animation of the result."
+                },
+                {
+                    "title": "Printable Worksheets",
+                    "description": "Worksheets for 117 quizzes with chosen difficulty and sheet count, an answer key, and a QR code to the game."
+                },
+                {
+                    "title": "One Codebase, Every Platform",
+                    "description": "Website, offline PWA, Electron desktop, Capacitor Android and iPhone, and a separate app per grade level."
+                },
+                {
+                    "title": "Accounts Built Against Sharing",
+                    "description": "Gate in front of every game file, four devices per account, forced first-login password change, and flags for accounts used from many IPs."
+                },
+                {
+                    "title": "School Mode",
+                    "description": "Classes, login cards, picture-password sign-in for young students, teacher accounts, and CSV reports per class."
+                },
+                {
+                    "title": "Privacy-aware Demo",
+                    "description": "No account, a daily game quota per browser and per hashed IP, and only demo endpoints exposed on the demo domain."
+                }
+            ],
+            "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/architecture-playnara.svg",
+            "workflow": {
+                "business": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/workflow-business-playnara.svg",
+                "system": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/workflow-sistem-playnara.svg"
+            },
+            "liveUrl": "https://playnara-demo.nivira.space",
+            "screenshots": [
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-1.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-2.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-3.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-4.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-5.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-6.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-7.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-8.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-9.png"
+            ]
+        },
+        {
             "id": "nivira-tandatangan",
             "title": "Browser-based Signature Maker",
             "summary": "Draw a signature in the browser and download it as a transparent PNG or a PDF. Nothing is uploaded or stored, and the built pages block every outgoing request.",
