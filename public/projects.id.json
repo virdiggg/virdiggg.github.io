@@ -91,7 +91,7 @@
             "note": "Screenshot diambil dari environment lokal dengan data contoh. Judul seri dan link download hanya fiktif."
         },
         "dip-pdf-generator": {
-            "title": "Sistem Generator Dokumen Informasi Produk (DIP)",
+            "title": "Sistem Generator Dokumen Informasi Produk (Nivira DIP)",
             "summary": "Platform dokumen otomatis untuk mempermudah kepatuhan regulasi BPOM dalam registrasi kosmetik. Dibangun dengan Laravel dan worker Celery berbasis Python, platform ini membuat seluruh bagian Dokumen Informasi Produk (DIP) dari satu sumber data terpusat, mengalirkan dokumen lab QC dan RNDC melalui proses approval, dan mengirim PDF jadi lewat viewer terenkripsi berpassword, bukan lewat shared drive.",
             "description": [
                 "Platform ini mengotomasi pembuatan dokumen PDF terstandar yang dibutuhkan untuk kepatuhan regulasi BPOM dan komunikasi dengan klien.",
@@ -146,6 +146,10 @@
                 {
                     "title": "Audit Log, 2FA, dan Export",
                     "description": "Setiap aksi, perubahan data, login, dan akses PDF publik dicatat dengan nilai rahasia disamarkan. Verifikasi dua langkah (TOTP) dengan kode pemulihan bisa diwajibkan per role, dan daftar bisa di-export ke Excel atau PDF sesuai filter yang aktif."
+                },
+                {
+                    "title": "Login dengan Nivira HRIS",
+                    "description": "Karyawan memakai akun Nivira HRIS (single sign-on), jadi data pengguna, cabang, dan departemen tidak dikelola dua kali."
                 }
             ],
             "note": "Pemberitahuan Kerahasiaan: Karena NDA dan kepatuhan regulasi (privasi data BPOM), nama organisasi, produk, dan merek, serta kredensial production telah disamarkan. Screenshot diambil dari environment staging dengan data contoh."
@@ -505,7 +509,7 @@
             ]
         },
         "paper-trail": {
-            "title": "Sistem Distribusi Kebijakan & Dokumen Internal",
+            "title": "Sistem Distribusi Kebijakan & Dokumen Internal (Nivira Paper Trail)",
             "summary": "Platform dokumen terkendali untuk SOP, kebijakan, instruksi kerja, dan formulir. Dokumen berjalan dari draft, melewati approval bertingkat, sampai terbit. Setiap salinan diberi watermark dan lembar approval dengan QR code yang bisa dipindai siapa saja untuk mengecek apakah cetakan itu masih versi yang berlaku. Versi lama otomatis menjadi obsolete, dan setiap kali dokumen dibuka atau diunduh tercatat.",
             "description": [
                 "Paper Trail menggantikan kebiasaan mengedarkan SOP dan kebijakan sebagai file lepas di shared folder. Setiap dokumen punya pemilik, kategori, nomor otomatis (misalnya SOP-IT-2026-105), cakupan akses, serta tanggal berlaku dan kedaluwarsa, dan hanya bisa diubah lewat versi baru.",
@@ -545,6 +549,10 @@
                 {
                     "title": "Storage Fleksibel & Sinkron HR",
                     "description": "File di volume lokal atau bucket yang kompatibel dengan S3 (AWS S3, MinIO, SeaweedFS), serta karyawan, jabatan, dan level yang disinkronkan dari sistem HR."
+                },
+                {
+                    "title": "Login dengan Nivira HRIS",
+                    "description": "Karyawan memakai akun Nivira HRIS (single sign-on), jadi data pengguna, cabang, dan departemen tidak dikelola dua kali."
                 }
             ],
             "note": "Screenshot diambil dari environment lokal dengan data contoh hasil seed. Semua nama dan dokumen fiktif."
@@ -613,10 +621,10 @@
         },
         "nivira-space": {
             "title": "Company Profile & Pusat Demo (nivira.space)",
-            "summary": "Website studio NIVIRA: company profile dua bahasa dengan layanan, formulir kontak, tautan ke semua demo, dan sembilan alat gratis di browser. Halaman berupa HTML biasa hasil skrip build kecil, dengan backend Bun + SQLite untuk daftar proyek, pesan kontak, dan panel admin.",
+            "summary": "Website studio NIVIRA: company profile dua bahasa dengan layanan, formulir kontak, tautan ke semua demo, dan sembilan alat gratis di browser. Halaman berupa HTML biasa hasil skrip build kecil, dengan backend Bun + Elysia + SQLite untuk daftar proyek, pesan kontak, dan panel admin.",
             "description": [
                 "nivira.space sengaja dibuat ringan: skrip build merender setiap halaman dalam bahasa Indonesia dan Inggris menjadi HTML statis dengan satu stylesheet dan satu skrip kecil, mendeteksi bahasa pengunjung di beranda, serta menulis sitemap dan tautan hreflang untuk mesin pencari. Tanpa framework dan tanpa render di sisi klien.",
-                "Backend Bun kecil dengan SQLite menyajikan daftar proyek dan menerima formulir kontak. Setiap pesan disimpan untuk panel admin dan diteruskan lewat email, dengan honeypot dan batas per IP untuk menangkal spam. Pilihan \"minta akun demo\" membuat pengunjung bisa memilih produk yang ingin dicoba. Situs ini juga menautkan demo HRIS, DIP, Paper Trail, Logistik, POS, dan Playnara, serta alat-alat gratis di subdomain masing-masing.",
+                "Backend kecil Bun + Elysia dengan SQLite menyajikan daftar proyek dan menerima formulir kontak. Setiap pesan disimpan untuk panel admin dan diteruskan lewat email, dengan honeypot dan batas per IP untuk menangkal spam. Pilihan \"minta akun demo\" membuat pengunjung bisa memilih produk yang ingin dicoba. Situs ini juga menautkan demo Nivira HRIS, DIP, Paper Trail, Logistik, dan Playnara, serta alat-alat gratis di subdomain masing-masing.",
                 "Elemen brand yang sama (warna, logo, ombak) dipakai untuk membuat template feed dan story Instagram serta kartu promo dengan Playwright, jadi gambar pemasaran selalu serasi dengan situsnya."
             ],
             "keyFeatures": [

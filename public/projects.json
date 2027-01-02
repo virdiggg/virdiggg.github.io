@@ -162,7 +162,7 @@
         },
         {
             "id": "dip-pdf-generator",
-            "title": "Document Information Generator System (DIP)",
+            "title": "Document Information Generator System (Nivira DIP)",
             "summary": "An automated document platform that streamlines BPOM regulatory compliance for cosmetic registration. Built on Laravel and a Python Celery worker, it generates every part of the Dokumen Informasi Produk (DIP) from one centralized data source, routes QC and R&D lab documents through approvals, and delivers finished PDFs through an encrypted, password-protected viewer instead of shared drives.",
             "description": [
                 "The platform automates the generation of standardized PDF documents required for BPOM regulatory compliance and client communication.",
@@ -231,6 +231,10 @@
                 {
                     "title": "Audit Log, 2FA and Exports",
                     "description": "Every action, data change, login, and public PDF access is logged with confidential values masked. TOTP two-step verification with recovery codes can be enforced per role, and lists export to Excel or PDF using the active filters."
+                },
+                {
+                    "title": "Sign In with Nivira HRIS",
+                    "description": "Employees use their Nivira HRIS account (single sign-on), so users, branches and departments are not maintained twice."
                 }
             ],
             "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/architecture-dip.svg",
@@ -255,10 +259,10 @@
         },
         {
             "id": "paper-trail",
-            "title": "Internal Policy & Document Distribution System",
+            "title": "Internal Policy & Document Distribution System (Nivira Paper Trail)",
             "summary": "A controlled-document platform for SOPs, policies, work instructions, and forms. Documents move from draft through multi-level approval to publication, where every copy is watermarked and carries an approval sheet with a QR code that anyone can scan to check whether the printout is still the current version. Old versions become obsolete automatically, and every view and download is recorded.",
             "description": [
-                "Paper Trail replaces the shared-folder habit of passing SOPs and policies around as loose files. Each document has an owner, a category, a generated number (for example SOP-IT-2026-105), an access scope, and effective and expiry dates, and it can only be changed through a new version.",
+                "Nivira Paper Trail replaces the shared-folder habit of passing SOPs and policies around as loose files. Each document has an owner, a category, a generated number (for example SOP-IT-2026-105), an access scope, and effective and expiry dates, and it can only be changed through a new version.",
                 "Approval routes are configured in a master approval screen. The most specific flow wins (person, then level, then department, then category), and each step selects approvers by level range within the requester's department, a fixed department such as QA, or one named employee, needing either one or all of them. Approvers are resolved and stored at submission, so later changes to the master do not affect documents already in review. Late approvals trigger reminders and then escalation to superiors, and approvers on leave can delegate.",
                 "The Go API stays responsive by handing file work to a Python Celery worker through Redis: Word files are converted to PDF with LibreOffice, text is extracted for full-text search and version comparison, and every served file is stamped with its status or classification watermark. On final approval the worker appends an approval sheet with a QR code that opens a public verification page, and the previous version, plus any document it supersedes, becomes obsolete. Its owner and everyone who opened it are notified.",
                 "Published documents can require read acknowledgement from selected departments, and can be shared outside the company through short links with a password and an expiry, opened in a view-only browser viewer that stamps the viewer's IP and time. Employees are synced from the HR system, files live on a local volume or any S3-compatible bucket, and the whole stack runs on Podman."
@@ -307,6 +311,10 @@
                 {
                     "title": "Pluggable Storage & HR Sync",
                     "description": "Files on a local volume or any S3-compatible bucket (AWS S3, MinIO, SeaweedFS), and employees, positions, and levels synced from the HR system."
+                },
+                {
+                    "title": "Sign In with Nivira HRIS",
+                    "description": "Employees use their Nivira HRIS account (single sign-on), so users, branches and departments are not maintained twice."
                 }
             ],
             "systemArchitecture": "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/architecture-paper-trail.svg",
@@ -414,7 +422,6 @@
                     "description": "Shift reports, sales reports with accounting export, customer points, vouchers and several outlets in one system."
                 }
             ],
-            "liveUrl": "https://pos-demo.nivira.space",
             "screenshots": []
         },
         {
@@ -636,7 +643,8 @@
                 "Vite",
                 "Canvas 2D",
                 "PubChem",
-                "Electron",
+                "Wikidata",
+                "Tauri 2 (Rust)",
                 "Podman"
             ],
             "keyFeatures": [
@@ -674,15 +682,16 @@
         {
             "id": "nivira-space",
             "title": "Company Profile & Demo Hub (nivira.space)",
-            "summary": "The website of the NIVIRA studio: a bilingual company profile with services, a contact form, links to every live demo, and nine free browser tools. Pages are plain HTML generated by a small build script, with a Bun + SQLite backend for the project list, contact messages and an admin panel.",
+            "summary": "The website of the NIVIRA studio: a bilingual company profile with services, a contact form, links to every live demo, and nine free browser tools. Pages are plain HTML generated by a small build script, with a Bun + Elysia + SQLite backend for the project list, contact messages and an admin panel.",
             "description": [
                 "nivira.space is deliberately light: a build script renders every page in Indonesian and English to static HTML with one stylesheet and one small script, detects the visitor's language on the home page, and writes the sitemap and hreflang links for search engines. There is no framework and no client-side rendering.",
-                "A small Bun backend with SQLite serves the project list and receives the contact form. Each message is stored for the admin panel and forwarded by email, with a honeypot and per-IP rate limit against spam. A \"request a demo account\" option lets visitors pick which product they want to try. The site also links to the live demos of HRIS, DIP, Paper Trail, Logistics, POS and Playnara, and to the free tools on their own subdomains.",
+                "A small Bun + Elysia backend with SQLite serves the project list and receives the contact form. Each message is stored for the admin panel and forwarded by email, with a honeypot and per-IP rate limit against spam. A \"request a demo account\" option lets visitors pick which product they want to try. The site also links to the live demos of Nivira HRIS, DIP, Paper Trail, Logistik and Playnara, and to the free tools on their own subdomains.",
                 "The same brand pieces (colours, logo, waves) generate Instagram feed and story templates and promo cards with Playwright, so marketing images always match the site."
             ],
             "techStack": [
                 "Node.js",
                 "Bun",
+                "Elysia",
                 "SQLite",
                 "Nodemailer",
                 "Playwright",
