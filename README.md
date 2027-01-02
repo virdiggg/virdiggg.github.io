@@ -370,9 +370,9 @@ It runs as a website, an offline PWA, a desktop app, and an Android or iPhone ap
 
 ---
 
-# nivira.space — Free Browser-based Tools
+# nivira.space — Browser-based Tools
 
-A suite of free, privacy-first web tools. Every tool runs entirely in the browser with no account and no backend, and ships with a strict Content Security Policy so files never leave the user's device. All tools are bilingual (English and Indonesian), prerendered for SEO, and self-hosted as Podman containers behind a Caddy gateway with automatic HTTPS, each on its own `*.nivira.space` subdomain.
+A suite of privacy-first web tools: Nagihin, Tandatangan and Kecilin are free; Tandai, Slipgaji, Timbangin, Kedaluwarsa, Samarin and Rapiin are sold as licences through lynk.id. Every tool runs entirely in the browser with no account and no backend, and ships with a strict Content Security Policy so files never leave the user's device. All tools are bilingual (English and Indonesian), prerendered for SEO, and self-hosted as Podman containers behind a Caddy gateway with automatic HTTPS, each on its own `*.nivira.space` subdomain.
 
 `React` • `Vite` • `Canvas API` • `jsPDF` • `pdf.js` • `Papa Parse` • `hyparquet` • `fflate`
 
