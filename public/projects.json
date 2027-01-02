@@ -90,7 +90,8 @@
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-8.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-9.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/hris/hris-10.png"
-            ]
+            ],
+            "liveUrl": "https://hris-demo.nivira.space"
         },
         {
             "id": "mantan-wibu",
@@ -249,7 +250,8 @@
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-8.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-9.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/dip/dip-10.png"
-            ]
+            ],
+            "liveUrl": "https://dip-demo.nivira.space"
         },
         {
             "id": "paper-trail",
@@ -320,7 +322,100 @@
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/paper-trail-4.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/paper-trail-5.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/paper-trail/paper-trail-6.png"
+            ],
+            "liveUrl": "https://paper-trail-demo.nivira.space"
+        },
+        {
+            "id": "nivira-logistic",
+            "title": "Asset, Stock & Distribution Management (Nivira Logistik)",
+            "summary": "A logistics system for companies with many sites: assets with QR labels, vehicles, PPE, warehouse stock, and requests and transfers between areas, each with its own approval flow and dashboard. It runs beside Nivira HRIS, which stays the source of employees, branches and areas, and users open it from HRIS with single sign-on.",
+            "description": [
+                "Nivira Logistik keeps track of everything a company owns and moves. Assets are registered with QR labels and handed over or returned with a signed handover record (BAST); they can be lent, serviced, moved between sites, depreciated and, after approval, written off. Warehouse stock supports packaging conversions, barcodes, batches with first-expiry-first-out, rack locations, moving-average cost, stock cards and approved stock opname.",
+                "Sites request goods from each other; requests go through approval by area and value, then become transfers with a QR-coded delivery note PDF, and the receiving site confirms with photos and a signature, including partial receipts. Vehicles carry their documents (registration, tax, inspection, insurance) with reminders, assignments, service by kilometre or date, and fuel logs with anomaly detection. PPE is issued with receipts and replacement schedules based on service life.",
+                "Each area has its own dashboard and a comparison view across areas, eight reports can be shown on screen or exported to Excel and PDF, and reports can be emailed on a schedule. Approvals are data-driven rather than hard-coded per department, employees and organisation data are synced from HRIS, and the whole stack runs on Podman."
+            ],
+            "techStack": [
+                "Laravel 13 (PHP 8.5)",
+                "Next.js 16",
+                "TypeScript",
+                "Tailwind",
+                "PostgreSQL",
+                "Podman"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Assets with QR & Handover Records",
+                    "description": "Registration, bulk QR labels, signed handovers and returns, lending, service, transfers, depreciation and approved disposal."
+                },
+                {
+                    "title": "Warehouse Stock",
+                    "description": "Packaging conversions, barcodes, batch/FEFO, racks, moving-average cost, stock cards, approved stock opname and purchase suggestions."
+                },
+                {
+                    "title": "Inter-Area Distribution",
+                    "description": "Requests approved by area and value, transfers with QR delivery notes, and partial receipts confirmed with photos and signatures."
+                },
+                {
+                    "title": "Vehicles & PPE",
+                    "description": "Vehicle documents with reminders, service schedules, fuel logs with anomaly detection; PPE issued with receipts and replacement schedules."
+                },
+                {
+                    "title": "Dashboards, Reports & HRIS Integration",
+                    "description": "Per-area dashboards, Excel/PDF reports, scheduled email reports, single sign-on and employee sync from Nivira HRIS."
+                }
+            ],
+            "liveUrl": "https://logistic-demo.nivira.space",
+            "screenshots": [
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/logistic/logistic-1.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/logistic/logistic-2.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/logistic/logistic-3.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/logistic/logistic-4.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/logistic/logistic-5.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/logistic/logistic-6.png"
             ]
+        },
+        {
+            "id": "nivira-pos",
+            "title": "Point of Sale for Cafés & Restaurants (Nivira POS)",
+            "summary": "A point-of-sale system for food and beverage businesses: a cashier screen with variants and toppings, tables and open bills, kitchen and bar displays, ordering from a QR code on the table, cash, QRIS and card payments, receipts, cashier shifts, stock with recipes and cost of goods, customer points, vouchers, reports and multi-outlet support.",
+            "description": [
+                "Nivira POS covers the whole service flow of a café or restaurant. Cashiers take orders with variants and toppings, keep tables on open bills, and send items to kitchen and bar displays; guests can also order by scanning the QR code on their table. Payments accept cash, card and the shop's own QRIS, which is marked paid automatically from the payment notification on the owner's phone, and receipts can be printed, sent to a Bluetooth printer through RawBT, or shared on WhatsApp.",
+                "Behind the counter, cashier shifts are opened and closed with cash counts, ingredients are deducted by recipe so the cost of goods is known per menu item, and customers collect points and redeem vouchers. Owners get a dashboard and reports with accounting exports across several outlets, and staff can sign in from Nivira HRIS.",
+                "The API is written in Rust (actix-web with sqlx on PostgreSQL) for speed and small memory use, the web app is Next.js, and everything runs on Podman."
+            ],
+            "techStack": [
+                "Rust (actix-web + sqlx)",
+                "Next.js 16",
+                "React 19",
+                "Tailwind",
+                "TanStack Query",
+                "PostgreSQL",
+                "Podman"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Cashier, Tables & Open Bills",
+                    "description": "Variants, toppings, table layout, open bills, split and move orders, cancellations and refunds with reasons."
+                },
+                {
+                    "title": "Kitchen Display & QR Table Ordering",
+                    "description": "Orders flow to kitchen and bar screens; guests order from their table by scanning a QR code."
+                },
+                {
+                    "title": "Payments & Receipts",
+                    "description": "Cash, card and the shop's own QRIS marked paid automatically from phone notifications; printed, RawBT or WhatsApp receipts."
+                },
+                {
+                    "title": "Stock, Recipes & Cost of Goods",
+                    "description": "Ingredients deducted by recipe, stock movements and cost of goods per menu item."
+                },
+                {
+                    "title": "Owner Dashboard & Multi-Outlet",
+                    "description": "Shift reports, sales reports with accounting export, customer points, vouchers and several outlets in one system."
+                }
+            ],
+            "liveUrl": "https://pos-demo.nivira.space",
+            "screenshots": []
         },
         {
             "id": "internal-monitoring-dashboard",
@@ -525,6 +620,100 @@
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-7.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-8.png",
                 "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/playnara/playnara-9.png"
+            ]
+        },
+        {
+            "id": "lab-senyawa",
+            "title": "Interactive Chemistry Compound Explorer (Lab Senyawa)",
+            "summary": "A desktop app for high-school chemistry: search a compound by name, everyday name or formula, see it as a rotating 3D ball-and-stick model or a 2D structural formula with its elements and mass percentages, then remove or add something to see which compound forms, with an animated transition and a balanced equation.",
+            "description": [
+                "Lab Senyawa turns the compound list of the high-school chemistry syllabus into something students can play with. Each compound shows its 3D structure, structural formula, IUPAC name, molar mass, the elements that make it up with their mass percentages, uses and safety notes.",
+                "Buttons under \"if you remove…\" and \"if you add…\" run real reactions such as the ionisation of water, esterification, hydration of ethene or the contact process: atoms that leave glow red and fly away, atoms that join glow green and fly in, and the rest of the molecule rearranges into the product while the balanced equation and conditions appear. Structural changes that are not a single real reaction are labelled as concepts. Clicking any atom removes it and explains why the fragment that is left is unstable.",
+                "Structures come from PubChem and are bundled so the app runs offline. A data check makes sure every equation is balanced in atoms and charge and that each formula matches its structure. The molecule renderer, atom matching for the animation and 3D alignment are written from scratch on Canvas 2D, without a 3D library."
+            ],
+            "techStack": [
+                "JavaScript",
+                "Vite",
+                "Canvas 2D",
+                "PubChem",
+                "Electron",
+                "Podman"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "3D & 2D Structures",
+                    "description": "Rotating ball-and-stick models with correct geometry and 2D structural formulas, including ionic compounds with charges."
+                },
+                {
+                    "title": "Remove / Add Experiments",
+                    "description": "Dozens of reactions with animated atom movement, balanced equations, conditions and explanations."
+                },
+                {
+                    "title": "Click an Atom",
+                    "description": "Remove any atom and see the unstable fragment that remains, with an explanation."
+                },
+                {
+                    "title": "Verified Data",
+                    "description": "Every equation is checked for balanced atoms and charge; every formula is checked against its PubChem structure."
+                },
+                {
+                    "title": "Offline Desktop App",
+                    "description": "Bundled data and a licence tied to the school's computers, activated through nivira.space."
+                }
+            ],
+            "note": "In development.",
+            "screenshots": [
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/senyawa/senyawa-1.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/senyawa/senyawa-2.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/senyawa/senyawa-3.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/senyawa/senyawa-4.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/senyawa/senyawa-5.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/senyawa/senyawa-6.png"
+            ]
+        },
+        {
+            "id": "nivira-space",
+            "title": "Company Profile & Demo Hub (nivira.space)",
+            "summary": "The website of the NIVIRA studio: a bilingual company profile with services, a contact form, links to every live demo, and nine free browser tools. Pages are plain HTML generated by a small build script, with a Bun + SQLite backend for the project list, contact messages and an admin panel.",
+            "description": [
+                "nivira.space is deliberately light: a build script renders every page in Indonesian and English to static HTML with one stylesheet and one small script, detects the visitor's language on the home page, and writes the sitemap and hreflang links for search engines. There is no framework and no client-side rendering.",
+                "A small Bun backend with SQLite serves the project list and receives the contact form. Each message is stored for the admin panel and forwarded by email, with a honeypot and per-IP rate limit against spam. A \"request a demo account\" option lets visitors pick which product they want to try. The site also links to the live demos of HRIS, DIP, Paper Trail, Logistics, POS and Playnara, and to the free tools on their own subdomains.",
+                "The same brand pieces (colours, logo, waves) generate Instagram feed and story templates and promo cards with Playwright, so marketing images always match the site."
+            ],
+            "techStack": [
+                "Node.js",
+                "Bun",
+                "SQLite",
+                "Nodemailer",
+                "Playwright",
+                "Caddy",
+                "Podman"
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Static Bilingual Pages",
+                    "description": "Indonesian and English pages generated to plain HTML with language detection, sitemap and hreflang."
+                },
+                {
+                    "title": "Contact Form & Demo Requests",
+                    "description": "Messages stored for the admin panel and emailed to the team, with spam protection and a product picker for demo accounts."
+                },
+                {
+                    "title": "Demo Hub",
+                    "description": "One place linking every live demo and free tool, each on its own subdomain."
+                },
+                {
+                    "title": "Brand-Consistent Marketing Images",
+                    "description": "Instagram templates and promo cards rendered from the same brand code as the site."
+                }
+            ],
+            "liveUrl": "https://nivira.space",
+            "screenshots": [
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/nivira-space/nivira-space-1.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/nivira-space/nivira-space-2.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/nivira-space/nivira-space-3.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/nivira-space/nivira-space-4.png",
+                "https://raw.githubusercontent.com/virdiggg/virdiggg.github.io/refs/heads/main/public/images/nivira-space/nivira-space-5.png"
             ]
         },
         {

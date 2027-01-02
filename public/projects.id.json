@@ -548,6 +548,127 @@
                 }
             ],
             "note": "Screenshot diambil dari environment lokal dengan data contoh hasil seed. Semua nama dan dokumen fiktif."
+        },
+        "nivira-logistic": {
+            "title": "Manajemen Aset, Stok & Distribusi (Nivira Logistik)",
+            "summary": "Sistem logistik untuk perusahaan dengan banyak lokasi: aset berlabel QR, kendaraan, APD, stok gudang, serta permintaan dan mutasi barang antar-area, masing-masing dengan alur approval dan dashboard sendiri. Berjalan berdampingan dengan Nivira HRIS yang tetap menjadi sumber data karyawan, cabang, dan area, dan bisa dibuka dari HRIS tanpa login ulang.",
+            "description": [
+                "Nivira Logistik mencatat semua barang milik perusahaan dan perpindahannya. Aset didaftarkan dengan label QR lalu diserahterimakan atau dikembalikan dengan berita acara (BAST) bertanda tangan; aset bisa dipinjam, diservis, dipindah antar-lokasi, disusutkan, dan dihapus setelah disetujui. Stok gudang mendukung konversi kemasan, barcode, batch dengan FEFO, lokasi rak, harga rata-rata, kartu stok, dan stock opname ber-approval.",
+                "Lokasi saling meminta barang; permintaan disetujui berdasarkan area dan nilai, lalu menjadi mutasi dengan surat jalan PDF ber-QR, dan lokasi penerima mengonfirmasi dengan foto dan tanda tangan, termasuk penerimaan sebagian. Kendaraan menyimpan dokumennya (STNK, pajak, KIR, asuransi) dengan pengingat, penugasan, servis berdasarkan kilometer atau tanggal, serta catatan BBM dengan deteksi anomali. APD dibagikan dengan tanda terima dan jadwal penggantian dari umur pakai.",
+                "Setiap area punya dashboard sendiri dan tampilan perbandingan antar-area, delapan laporan bisa dilihat di layar atau diekspor ke Excel dan PDF, dan laporan bisa dikirim terjadwal lewat email. Approval diatur lewat data, bukan ditulis per departemen di kode, data karyawan dan organisasi disinkron dari HRIS, dan seluruhnya berjalan di Podman."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Aset dengan QR & Berita Acara",
+                    "description": "Registrasi, label QR massal, serah terima dan pengembalian bertanda tangan, peminjaman, servis, mutasi, penyusutan, dan penghapusan ber-approval."
+                },
+                {
+                    "title": "Stok Gudang",
+                    "description": "Konversi kemasan, barcode, batch/FEFO, rak, harga rata-rata, kartu stok, stock opname ber-approval, dan rekomendasi pengadaan."
+                },
+                {
+                    "title": "Distribusi Antar-Area",
+                    "description": "Permintaan disetujui per area dan nilai, mutasi dengan surat jalan ber-QR, dan penerimaan sebagian dengan foto dan tanda tangan."
+                },
+                {
+                    "title": "Kendaraan & APD",
+                    "description": "Dokumen kendaraan dengan pengingat, jadwal servis, catatan BBM dengan deteksi anomali; APD dengan tanda terima dan jadwal ganti."
+                },
+                {
+                    "title": "Dashboard, Laporan & Integrasi HRIS",
+                    "description": "Dashboard per area, laporan Excel/PDF, laporan terjadwal via email, SSO dan sinkron karyawan dari Nivira HRIS."
+                }
+            ]
+        },
+        "nivira-pos": {
+            "title": "Aplikasi Kasir Kafe & Resto (Nivira POS)",
+            "summary": "Aplikasi kasir untuk usaha makanan dan minuman: kasir dengan varian dan topping, meja dan open bill, layar dapur dan bar, pesan dari QR meja, pembayaran tunai, QRIS, dan kartu, struk, shift kasir, stok dengan resep dan HPP, poin pelanggan, voucher, laporan, dan multi-outlet.",
+            "description": [
+                "Nivira POS mencakup seluruh alur layanan kafe atau resto. Kasir mencatat pesanan dengan varian dan topping, menyimpan meja sebagai open bill, dan mengirim pesanan ke layar dapur dan bar; tamu juga bisa memesan dengan memindai QR di mejanya. Pembayaran menerima tunai, kartu, dan QRIS milik toko sendiri yang otomatis lunas dari notifikasi pembayaran di HP pemilik, dan struk bisa dicetak, dikirim ke printer Bluetooth lewat RawBT, atau dibagikan ke WhatsApp.",
+                "Di belakang kasir, shift dibuka dan ditutup dengan hitung kas, bahan baku berkurang sesuai resep sehingga HPP per menu diketahui, dan pelanggan mengumpulkan poin serta memakai voucher. Pemilik mendapat dashboard dan laporan dengan ekspor akuntansi untuk beberapa outlet, dan staf bisa masuk dari Nivira HRIS.",
+                "API ditulis dengan Rust (actix-web dan sqlx di PostgreSQL) agar cepat dan hemat memori, aplikasi web memakai Next.js, dan semuanya berjalan di Podman."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Kasir, Meja & Open Bill",
+                    "description": "Varian, topping, denah meja, open bill, pisah dan pindah pesanan, pembatalan dan refund dengan alasan."
+                },
+                {
+                    "title": "Layar Dapur & Pesan dari QR Meja",
+                    "description": "Pesanan langsung tampil di layar dapur dan bar; tamu memesan dari meja dengan memindai QR."
+                },
+                {
+                    "title": "Pembayaran & Struk",
+                    "description": "Tunai, kartu, dan QRIS toko sendiri yang lunas otomatis dari notifikasi HP; struk cetak, RawBT, atau WhatsApp."
+                },
+                {
+                    "title": "Stok, Resep & HPP",
+                    "description": "Bahan baku berkurang sesuai resep, mutasi stok, dan HPP per menu."
+                },
+                {
+                    "title": "Dashboard Pemilik & Multi-Outlet",
+                    "description": "Laporan shift, laporan penjualan dengan ekspor akuntansi, poin pelanggan, voucher, dan beberapa outlet dalam satu sistem."
+                }
+            ]
+        },
+        "nivira-space": {
+            "title": "Company Profile & Pusat Demo (nivira.space)",
+            "summary": "Website studio NIVIRA: company profile dua bahasa dengan layanan, formulir kontak, tautan ke semua demo, dan sembilan alat gratis di browser. Halaman berupa HTML biasa hasil skrip build kecil, dengan backend Bun + SQLite untuk daftar proyek, pesan kontak, dan panel admin.",
+            "description": [
+                "nivira.space sengaja dibuat ringan: skrip build merender setiap halaman dalam bahasa Indonesia dan Inggris menjadi HTML statis dengan satu stylesheet dan satu skrip kecil, mendeteksi bahasa pengunjung di beranda, serta menulis sitemap dan tautan hreflang untuk mesin pencari. Tanpa framework dan tanpa render di sisi klien.",
+                "Backend Bun kecil dengan SQLite menyajikan daftar proyek dan menerima formulir kontak. Setiap pesan disimpan untuk panel admin dan diteruskan lewat email, dengan honeypot dan batas per IP untuk menangkal spam. Pilihan \"minta akun demo\" membuat pengunjung bisa memilih produk yang ingin dicoba. Situs ini juga menautkan demo HRIS, DIP, Paper Trail, Logistik, POS, dan Playnara, serta alat-alat gratis di subdomain masing-masing.",
+                "Elemen brand yang sama (warna, logo, ombak) dipakai untuk membuat template feed dan story Instagram serta kartu promo dengan Playwright, jadi gambar pemasaran selalu serasi dengan situsnya."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Halaman Statis Dua Bahasa",
+                    "description": "Halaman Indonesia dan Inggris dibuat menjadi HTML biasa dengan deteksi bahasa, sitemap, dan hreflang."
+                },
+                {
+                    "title": "Formulir Kontak & Permintaan Demo",
+                    "description": "Pesan disimpan untuk panel admin dan dikirim ke email tim, dengan perlindungan spam dan pilihan produk untuk akun demo."
+                },
+                {
+                    "title": "Pusat Demo",
+                    "description": "Satu tempat yang menautkan semua demo dan alat gratis, masing-masing di subdomain sendiri."
+                },
+                {
+                    "title": "Gambar Pemasaran Serasi Brand",
+                    "description": "Template Instagram dan kartu promo dirender dari kode brand yang sama dengan situs."
+                }
+            ]
+        },
+        "lab-senyawa": {
+            "title": "Penjelajah Senyawa Kimia Interaktif (Lab Senyawa)",
+            "summary": "Aplikasi desktop untuk pelajaran kimia SMA/SMK: cari senyawa lewat nama, nama sehari-hari, atau rumus, lihat sebagai model bola-batang 3D yang bisa diputar atau rumus struktur 2D beserta unsur dan persen massanya, lalu kurangi atau tambah sesuatu untuk melihat senyawa yang terbentuk, lengkap dengan animasi dan persamaan reaksi setara.",
+            "description": [
+                "Lab Senyawa mengubah daftar senyawa di materi kimia SMA menjadi sesuatu yang bisa dicoba siswa. Setiap senyawa menampilkan struktur 3D, rumus struktur, nama IUPAC, massa molar, unsur pembentuk beserta persen massanya, kegunaan, dan catatan keamanan.",
+                "Tombol \"kalau dikurangi…\" dan \"kalau ditambah…\" menjalankan reaksi nyata seperti ionisasi air, esterifikasi, hidrasi etena, atau proses kontak: atom yang lepas menyala merah lalu terbang, atom yang bergabung menyala hijau lalu masuk, dan sisa molekul menyusun ulang menjadi produk sementara persamaan setara dan kondisinya muncul. Perubahan struktur yang bukan satu langkah reaksi nyata diberi label konsep. Mengklik atom mana pun akan melepasnya dan menjelaskan mengapa fragmen yang tersisa tidak stabil.",
+                "Struktur diambil dari PubChem dan dibundel sehingga aplikasi berjalan offline. Pemeriksaan data memastikan setiap persamaan setara atom dan muatannya serta setiap rumus cocok dengan strukturnya. Penampil molekul, pemasangan atom untuk animasi, dan pelurusan 3D ditulis sendiri di Canvas 2D tanpa pustaka 3D."
+            ],
+            "keyFeatures": [
+                {
+                    "title": "Struktur 3D & 2D",
+                    "description": "Model bola-batang yang bisa diputar dengan geometri benar dan rumus struktur 2D, termasuk senyawa ion dengan muatannya."
+                },
+                {
+                    "title": "Percobaan Kurangi / Tambah",
+                    "description": "Puluhan reaksi dengan animasi perpindahan atom, persamaan setara, kondisi, dan penjelasan."
+                },
+                {
+                    "title": "Klik Atom",
+                    "description": "Lepas atom mana pun dan lihat fragmen tidak stabil yang tersisa, beserta penjelasannya."
+                },
+                {
+                    "title": "Data Terverifikasi",
+                    "description": "Setiap persamaan dicek kesetaraan atom dan muatannya; setiap rumus dicocokkan dengan struktur PubChem."
+                },
+                {
+                    "title": "Aplikasi Desktop Offline",
+                    "description": "Data dibundel dan lisensi terikat ke komputer sekolah, diaktifkan lewat nivira.space."
+                }
+            ],
+            "note": "Masih dalam pengembangan."
         }
     },
     "openSource": {
