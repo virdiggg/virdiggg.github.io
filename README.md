@@ -379,14 +379,14 @@ A suite of privacy-first web tools: Nagihin, Tandatangan and Kecilin are free; T
 | Tool | What it does | Live |
 |---|---|---|
 | **Tandatangan** — Signature Maker | Draw a signature and download it as PNG or PDF | https://tandatangan.nivira.space |
-| **Tandai** — Watermark & Redaction | Watermark, strike through, or black out parts of JPG, PNG, WebP, and PDF files | https://tandai.nivira.space |
+| **Tandai** — Watermark & Redaction | Watermark, strike through, or black out parts of JPG, PNG, WebP, and PDF files | Paid (lynk.id) |
 | **Kecilin** — Photo Compressor | Shrink photos to a maximum KB, width, or height for strict upload forms | https://kecilin.nivira.space |
 | **Nagihin** — Invoice Generator | Build invoices as PDF/PNG/JPEG, with a PDF API (see above) | https://nagihin.nivira.space |
-| **Slipgaji** — Payslip Generator | Generate PDF payslips for many employees at once | https://slipgaji.nivira.space |
-| **Timbangin** — Volumetric Weight Calculator | Compare actual vs. volumetric weight and the chargeable weight per Indonesian courier | https://timbangin.nivira.space |
-| **Kedaluwarsa** — Expiry & Batch Code Calculator | Calculate expiry dates, generate batch codes from patterns, and print labels | https://kedaluwarsa.nivira.space |
-| **Samarin** — Data Anonymizer | Mask personal data in CSV, TXT, TSV, XLSX, and Parquet files with JSON rules | https://samarin.nivira.space |
-| **Rapiin** — Data Cleaner | Deduplicate, trim, standardize dates, and validate columns in tabular files | https://rapiin.nivira.space |
+| **Slipgaji** — Payslip Generator | Generate PDF payslips for many employees at once | Paid (lynk.id) |
+| **Timbangin** — Volumetric Weight Calculator | Compare actual vs. volumetric weight and the chargeable weight per Indonesian courier | Paid (lynk.id) |
+| **Kedaluwarsa** — Expiry & Batch Code Calculator | Calculate expiry dates, generate batch codes from patterns, and print labels | Paid (lynk.id) |
+| **Samarin** — Data Anonymizer | Mask personal data in CSV, TXT, TSV, XLSX, and Parquet files with JSON rules | Paid (lynk.id) |
+| **Rapiin** — Data Cleaner | Deduplicate, trim, standardize dates, and validate columns in tabular files | Paid (lynk.id) |
 
 ## Diagrams
 
